@@ -1,0 +1,28 @@
+// :where() nema specifičnost, pa sekcija menja razmake i ivice svojom klasom.
+:where(.list) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+
+  li {
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  h3 {
+    margin-bottom: 12px;
+  }
+
+  p {
+    max-width: 380px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+}
+
+@media (max-width: 900px) {
+  :where(.list) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

@@ -1,12 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
-import { dictionary } from "@/content";
-import type { Project } from "@/content/projects";
+import { dictionary, lightboxLabels } from "@/content";
+import { projectHref, type Project } from "@/content/projects";
 import { SITE_URL } from "@/content/site";
-import PageHero from "../PageHero";
-import ProjectGallery from "../ProjectGallery";
-import SiteFrame from "../SiteFrame";
-import { TextLink, delay } from "../ui";
+import SiteFrame from "@/components/layout/SiteFrame";
+import PageHero from "@/components/sections/PageHero";
+import ProjectImages from "@/components/sections/ProjectImages";
+import { Facts, Media, Paragraphs, TextLink, delay } from "@/components/ui";
 import styles from "./ProjectPage.module.scss";
 
 export default function ProjectPage({
@@ -16,8 +15,8 @@ export default function ProjectPage({
   project: Project;
   next: Project;
 }) {
-  const { projectPage: t, ui, nav } = dictionary;
-  const url = `${SITE_URL}/projects/${project.slug}`;
+  const { projectPage: t, nav } = dictionary;
+  const url = SITE_URL + projectHref(project.slug);
   const crumbs = [
     { name: nav.links[0].label, item: `${SITE_URL}/` },
     { name: nav.links[2].label, item: `${SITE_URL}/projects` },
@@ -50,22 +49,21 @@ export default function ProjectPage({
   };
 
   const facts = [
-    ...(project.year ? [[t.year, project.year]] : []),
-    [t.location, project.location],
-    [t.type, project.category],
-    [t.scope, project.scope],
+    ...(project.year ? [{ label: t.year, value: project.year }] : []),
+    { label: t.location, value: project.location },
+    { label: t.type, value: project.category },
+    { label: t.scope, value: project.scope },
     ...(project.credits
       ? [
-          [t.client, project.credits.client],
-          [t.architect, project.credits.architect],
+          { label: t.client, value: project.credits.client },
+          { label: t.architect, value: project.credits.architect },
         ]
       : []),
   ];
-  // Prva slika je naslovna, galerija prikazuje ostale.
-  const gallery = project.gallery.slice(1);
 
   return (
     <SiteFrame>
+      {/* Naslovna slika, pa podaci o projektu, velika slika i slajder ostalih slika. */}
       <PageHero
         image={project.hero}
         label={project.category}
@@ -73,42 +71,22 @@ export default function ProjectPage({
         text={project.location}
       />
 
-      <section className={styles.overview}>
-        <dl className={styles.facts} data-reveal>
-          {facts.map(([label, value], i) => (
-            <div key={label} className="r-fade" style={delay(0.1 + i * 0.07)}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className={styles.story} data-reveal>
-          <p className={`${styles.summary} r-fade`}>{project.summary}</p>
-          {project.body.map((text, i) => (
-            <p
-              key={i}
-              className="body-text r-fade"
-              style={delay(0.2 + i * 0.1)}
-            >
-              {text}
-            </p>
-          ))}
+      <section className={styles.intro}>
+        <div className={styles.overview}>
+          <Facts items={facts} className={styles.facts} reveal />
+          <div className={styles.story} data-reveal>
+            <p className={`lead ${styles.summary} r-fade`}>{project.summary}</p>
+            <Paragraphs texts={project.body} start={0.2} />
+          </div>
         </div>
       </section>
 
-      {gallery.length > 0 && (
-        <section className={styles.gallery} aria-label={t.gallery}>
-          <ProjectGallery
-            photos={gallery}
-            labels={{
-              open: ui.openImage,
-              close: ui.close,
-              prev: ui.prevImage,
-              next: ui.nextImage,
-            }}
-          />
-        </section>
-      )}
+      <div className={styles.media}>
+        <ProjectImages
+          photos={project.gallery.slice(1)}
+          labels={{ ...lightboxLabels, gallery: t.gallery }}
+        />
+      </div>
 
       {project.film && (
         <section className={styles.film} data-reveal>
@@ -126,20 +104,17 @@ export default function ProjectPage({
       )}
 
       <section className={styles.next}>
-        <Link href={`/projects/${next.slug}`} className={styles.nextLink}>
-          <div className={styles.nextImage}>
-            <Image
-              src={next.hero.src}
-              alt={next.hero.alt}
-              fill
-              sizes="100vw"
-              placeholder="blur"
-            />
-          </div>
+        <Link href={projectHref(next.slug)} className={styles.nextLink}>
+          <Media
+            image={next.hero}
+            sizes="100vw"
+            className={styles.nextImage}
+            backdrop
+          />
           <div className={styles.nextContent}>
-            <span className={styles.nextLabel}>{t.next}</span>
+            <span className="label">{t.next}</span>
             <span className={styles.nextTitle}>{next.title}</span>
-            <span className={styles.nextMeta}>{next.location}</span>
+            <span className="caps">{next.location}</span>
           </div>
         </Link>
         <div className={styles.back}>

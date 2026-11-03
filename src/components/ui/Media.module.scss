@@ -1,0 +1,16 @@
+// :where() nema specifičnost: razmeru, pozadinu i položaj menja sekcija svojom klasom.
+:where(.media) {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+
+  img {
+    object-fit: cover;
+  }
+}
+
+:where(.backdrop) {
+  position: absolute;
+  inset: 0;
+  background: none;
+}

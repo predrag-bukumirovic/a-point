@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { admin } from "@/content/admin";
 import { deleteDraft, listDrafts, type DraftProject } from "@/lib/admin/drafts";
-import { Plus } from "../ui";
+import { Plus } from "@/components/ui/icons";
 import ui from "./admin.module.scss";
 import styles from "./AdminProjects.module.scss";
 

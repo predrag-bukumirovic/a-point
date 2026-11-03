@@ -1,8 +1,13 @@
+@use "../../styles/type";
+
+.intro {
+  padding: clamp(80px, 13svh, 160px) var(--pad) clamp(56px, 9svh, 110px);
+}
+
 .overview {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: var(--gutter);
-  padding: clamp(80px, 13svh, 160px) var(--pad) clamp(70px, 11svh, 130px);
 }
 
 .facts {
@@ -12,6 +17,7 @@
   div {
     display: grid;
     grid-template-columns: 9em 1fr;
+    align-items: baseline;
     gap: 16px;
     padding: 14px 0;
     border-bottom: 1px solid var(--line);
@@ -29,15 +35,10 @@
 
 .summary {
   margin-bottom: clamp(28px, 3.4vw, 52px);
-  font-size: var(--fs-lead);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
 }
 
-.gallery {
-  padding: 0 var(--pad) clamp(80px, 12svh, 150px);
+.media {
+  padding-bottom: clamp(80px, 12svh, 150px);
 }
 
 .film {
@@ -78,13 +79,7 @@
   }
 }
 
-.nextImage {
-  position: absolute;
-  inset: 0;
-}
-
 .nextImage img {
-  object-fit: cover;
   transition: transform 1.6s var(--ease);
 
   .nextLink:hover & {
@@ -101,17 +96,10 @@
   gap: 10px;
 }
 
-.nextLabel,
-.nextMeta {
-  letter-spacing: var(--track);
-  text-transform: uppercase;
-}
-
 .nextTitle {
   font-size: var(--h-hero);
   line-height: 1;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps;
 }
 
 .back {

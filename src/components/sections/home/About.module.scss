@@ -10,8 +10,7 @@
 }
 
 .statement {
-  display: grid;
-  gap: 22px;
+  --head-gap: 22px;
 }
 
 .text {
@@ -29,17 +28,6 @@
   grid-template-columns: minmax(0, 4fr) minmax(0, 1fr) minmax(0, 7fr);
   align-items: end;
   margin-top: clamp(56px, 6vw, 110px);
-}
-
-.small,
-.big {
-  position: relative;
-  overflow: hidden;
-  background: var(--cream);
-
-  img {
-    object-fit: cover;
-  }
 }
 
 .small {

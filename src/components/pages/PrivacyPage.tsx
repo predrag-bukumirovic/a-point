@@ -1,5 +1,5 @@
 import { dictionary } from "@/content";
-import SiteFrame from "../SiteFrame";
+import SiteFrame from "@/components/layout/SiteFrame";
 import styles from "./PrivacyPage.module.scss";
 
 export default function PrivacyPage() {
@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <p className={styles.updated}>{p.updated}</p>
         {p.sections.map((section) => (
           <section key={section.title}>
-            <h2>{section.title}</h2>
+            <h2 className="subheading">{section.title}</h2>
             <p>{section.text}</p>
           </section>
         ))}

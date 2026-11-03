@@ -1,0 +1,6 @@
+// :where() nema specifičnost, pa sekcija može da promeni raspored bez borbe sa ovim pravilom.
+:where(.head) {
+  display: grid;
+  justify-items: start;
+  gap: var(--head-gap, 12px);
+}

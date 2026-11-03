@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { dictionary } from "@/content";
-import { CONTACT, LEGAL_NAME, telHref, whatsappHref } from "@/content/site";
+import { dictionary, whatsappLink } from "@/content";
+import { CONTACT, LEGAL_NAME, LINKS } from "@/content/site";
+import { EXTERNAL, Studios, TextLink } from "@/components/ui";
 import CookieSettingsButton from "./CookieSettingsButton";
 import Logo from "./Logo";
-import { TextLink } from "./ui";
 import styles from "./Footer.module.scss";
 
 export default function Footer() {
@@ -32,33 +32,25 @@ export default function Footer() {
             <p className={styles.label}>{footer.followLabel}</p>
             <ul>
               <li>
-                <a
-                  href={CONTACT.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href={CONTACT.instagram} {...EXTERNAL}>
                   {ui.instagram}
                 </a>
               </li>
-              {CONTACT.whatsapp && (
+              {whatsappLink && (
                 <li>
-                  <a
-                    href={whatsappHref(CONTACT.whatsapp, ui.whatsappMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href={whatsappLink} {...EXTERNAL}>
                     {ui.whatsapp}
                   </a>
                 </li>
               )}
-              {CONTACT.phone && (
+              {LINKS.phone && (
                 <li>
-                  <a href={telHref(CONTACT.phone)}>{CONTACT.phone}</a>
+                  <a href={LINKS.phone}>{CONTACT.phone}</a>
                 </li>
               )}
-              {CONTACT.email && (
+              {LINKS.email && (
                 <li className={styles.lower}>
-                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                  <a href={LINKS.email}>{CONTACT.email}</a>
                 </li>
               )}
             </ul>
@@ -67,12 +59,7 @@ export default function Footer() {
           <div className={styles.group}>
             <p className={styles.label}>{footer.contactLabel}</p>
             <ul>
-              {contact.studios.map((studio) => (
-                <li key={studio.city}>
-                  {studio.city}
-                  <span className={styles.country}>{studio.country}</span>
-                </li>
-              ))}
+              <Studios />
               <li className={styles.postal}>
                 {contact.postal.lines.map((line) => (
                   <span key={line}>{line}</span>

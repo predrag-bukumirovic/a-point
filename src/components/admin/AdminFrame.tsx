@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { admin } from "@/content/admin";
 import { signOut, useAdminSession } from "@/lib/admin/session";
-import Logo from "../Logo";
+import Logo from "@/components/layout/Logo";
 import styles from "./AdminFrame.module.scss";
 
 export default function AdminFrame({ children }: { children: ReactNode }) {

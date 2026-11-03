@@ -19,7 +19,7 @@ import {
   slugify,
   type DraftProject,
 } from "@/lib/admin/drafts";
-import { Arrow, Plus } from "../ui";
+import { Arrow, Plus } from "@/components/ui/icons";
 import ui from "./admin.module.scss";
 import styles from "./ProjectForm.module.scss";
 

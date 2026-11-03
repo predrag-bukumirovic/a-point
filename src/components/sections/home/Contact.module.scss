@@ -8,9 +8,7 @@
 }
 
 .intro {
-  :global(.heading) {
-    margin-top: 22px;
-  }
+  --head-gap: 22px;
 
   :global(.body-text) {
     max-width: 440px;
@@ -31,70 +29,10 @@
 
 .city {
   display: block;
-  font-size: var(--h-sub);
-  line-height: 1.18;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
-}
-
-.country {
-  display: block;
-  margin-top: 6px;
-  font-size: var(--fs-body);
 }
 
 .side {
   padding-top: 6px;
-}
-
-.methods {
-  margin-top: 18px;
-  border-top: 1px solid var(--sand);
-}
-
-.method {
-  display: grid;
-  grid-template-columns: minmax(110px, 0.6fr) 1fr auto;
-  align-items: center;
-  gap: 16px;
-  padding: clamp(18px, 2vw, 28px) 0;
-  border-bottom: 1px solid var(--sand);
-  transition: padding 0.5s var(--ease);
-
-  &:hover {
-    padding-inline-start: 12px;
-
-    .methodArrow {
-      transform: translateX(6px);
-    }
-  }
-}
-
-.methodLabel {
-  font-size: var(--fs-body);
-  letter-spacing: var(--track);
-  text-transform: uppercase;
-}
-
-.methodValue {
-  font-size: var(--h-sub);
-  line-height: 1.18;
-  word-break: break-word;
-}
-
-.methodArrow {
-  transition: transform 0.5s var(--ease);
-}
-
-// Manji redovi na kontakt strani, gde stoje pored forme.
-.compact {
-  .method {
-    padding: clamp(14px, 1.4vw, 20px) 0;
-  }
-
-  .methodValue {
-    font-size: clamp(16px, 0.85rem + 0.5vw, 20px);
-  }
 }
 
 .enquiry {
@@ -105,14 +43,5 @@
   .contact {
     grid-template-columns: 1fr;
     gap: 56px;
-  }
-
-  .method {
-    grid-template-columns: 1fr auto;
-    gap: 6px 16px;
-  }
-
-  .methodLabel {
-    grid-column: 1 / -1;
   }
 }

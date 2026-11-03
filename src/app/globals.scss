@@ -1,3 +1,5 @@
+@use "../styles/type";
+
 :root {
   // Tekst je uvek čisto crn ili beo.
   --ink: #000000;
@@ -23,6 +25,8 @@
   --fs-body: clamp(13px, 0.7764rem + 0.1541vw, 14px);
   --fs-lead: clamp(16px, 0.9482rem + 0.221vw, 18px); // uvodni pasus u verzalu
   --track: 0.6px; // razmak slova u verzalu
+  --fs-label: 12px; // mali naslov iznad sadržaja
+  --track-label: 1.2px;
   --space: clamp(80px, 9vw, 160px); // razmak između sekcija
 
   --sans:
@@ -112,14 +116,20 @@ ol {
   font-weight: 300;
   font-size: var(--h-section);
   line-height: 1.16;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps;
+}
+
+// Podnaslov: ime projekta, osobe, grada, koraka…
+.subheading {
+  @include type.subheading;
 }
 
 .label {
-  font-size: var(--fs-body);
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.label;
+}
+
+.caps {
+  @include type.caps-text;
 }
 
 .body-text {
@@ -132,8 +142,7 @@ ol {
   font-size: var(--fs-lead);
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps;
 }
 
 // „Read more +“: tanka linija ispod, puna pri prelazu mišem; plus se okrene.
@@ -143,9 +152,7 @@ ol {
   align-items: center;
   gap: 14px;
   padding: 10px 0;
-  font-size: var(--fs-body);
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps-text;
 
   &::after {
     content: "";

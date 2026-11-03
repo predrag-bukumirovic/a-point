@@ -1,14 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { Img } from "@/content/site";
-import { getLenis } from "./SmoothScroll";
-import { Arrow } from "./ui";
+import Lightbox, { type LightboxLabels } from "@/components/ui/Lightbox";
 import styles from "./ProjectGallery.module.scss";
 
 type Photo = Img & { portrait?: boolean };
-type Labels = { open: string; close: string; prev: string; next: string };
 
 function toRows(photos: Photo[], layout: "rows" | "grid") {
   if (layout === "grid") {
@@ -21,7 +19,7 @@ function toRows(photos: Photo[], layout: "rows" | "grid") {
   const land = photos.filter((p) => !p.portrait);
   const port = photos.filter((p) => p.portrait);
   const rows: Photo[][] = [];
-  for (let k = 0; k < land.length; ) {
+  for (let k = 0; k < land.length;) {
     const pair = rows.length % 2 === 1 && k + 1 < land.length;
     rows.push(land.slice(k, k + (pair ? 2 : 1)));
     k += pair ? 2 : 1;
@@ -37,43 +35,12 @@ export default function ProjectGallery({
   layout = "rows",
 }: {
   photos: Photo[];
-  labels: Labels;
+  labels: LightboxLabels;
   layout?: "rows" | "grid";
 }) {
   const rows = toRows(photos, layout);
   const ordered = rows.flat().map(({ photo }) => photo);
   const [current, setCurrent] = useState<number | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const open = current !== null;
-
-  const step = (dir: 1 | -1) =>
-    setCurrent((c) =>
-      c === null ? c : (c + dir + ordered.length) % ordered.length,
-    );
-
-  useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-    document.documentElement.classList.toggle("menu-open", open);
-    if (open) getLenis()?.stop();
-    else getLenis()?.start();
-    return () => document.documentElement.classList.remove("menu-open");
-  }, [open]);
-
-  // Strelice na tastaturi.
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-
-  const photo = open ? ordered[current] : null;
 
   return (
     <>
@@ -113,58 +80,12 @@ export default function ProjectGallery({
         ))}
       </div>
 
-      <dialog
-        ref={dialog}
-        className={styles.lightbox}
-        aria-label={photo?.alt}
-        onClose={() => setCurrent(null)}
-        onClick={(e) => e.target === e.currentTarget && setCurrent(null)}
-      >
-        {photo && (
-          <>
-            <figure className={styles.figure}>
-              <div className={styles.frame}>
-                <Image
-                  key={current}
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="100vw"
-                  className={styles.full}
-                />
-              </div>
-              <figcaption className={styles.caption}>{photo.alt}</figcaption>
-            </figure>
-            <button
-              type="button"
-              className={styles.close}
-              onClick={() => setCurrent(null)}
-            >
-              {labels.close}
-            </button>
-            {ordered.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  className={`${styles.nav} ${styles.prev}`}
-                  onClick={() => step(-1)}
-                  aria-label={labels.prev}
-                >
-                  <Arrow className={styles.flip} />
-                </button>
-                <button
-                  type="button"
-                  className={`${styles.nav} ${styles.next}`}
-                  onClick={() => step(1)}
-                  aria-label={labels.next}
-                >
-                  <Arrow />
-                </button>
-              </>
-            )}
-          </>
-        )}
-      </dialog>
+      <Lightbox
+        photos={ordered}
+        current={current}
+        onChange={setCurrent}
+        labels={labels}
+      />
     </>
   );
 }

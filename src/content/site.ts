@@ -13,9 +13,14 @@ export const CONTACT = {
   instagramDm: "https://ig.me/m/apoint_ida",
 };
 
-export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 export const whatsappHref = (number: string, text: string) =>
   `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+
+/** Gotovi linkovi za telefon i email; prazni ako podatak nije upisan. */
+export const LINKS = {
+  phone: CONTACT.phone && `tel:${CONTACT.phone.replace(/[^\d+]/g, "")}`,
+  email: CONTACT.email && `mailto:${CONTACT.email}`,
+};
 
 export const POSTAL = { box: "331208", city: "Ras Al Khaimah", country: "AE" };
 

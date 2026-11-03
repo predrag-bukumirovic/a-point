@@ -1,17 +1,16 @@
-import { dictionary } from "@/content";
-import { CONTACT, whatsappHref } from "@/content/site";
+import { dictionary, whatsappLink } from "@/content";
+import { EXTERNAL } from "@/components/ui";
 import styles from "./WhatsAppButton.module.scss";
 
 export default function WhatsAppButton() {
-  if (!CONTACT.whatsapp) return null;
+  if (!whatsappLink) return null;
   const { ui } = dictionary;
 
   return (
     <a
       className={styles.button}
-      href={whatsappHref(CONTACT.whatsapp, ui.whatsappMessage)}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={whatsappLink}
+      {...EXTERNAL}
       aria-label={ui.whatsappChat}
     >
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">

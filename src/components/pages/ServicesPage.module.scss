@@ -7,28 +7,31 @@
 
 .service {
   display: grid;
-  grid-template-columns: 46% 1fr;
-  gap: clamp(32px, 6vw, 120px);
+  grid-template-columns: 58% 1fr;
+  gap: clamp(32px, 5vw, 100px);
   align-items: center;
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
+// Slika ide do ivice ekrana sa svoje strane, tekst ostaje poravnat sa sadržajem.
+.media {
+  margin-inline-start: calc(-1 * var(--pad));
+}
+
 .reverse {
-  grid-template-columns: 1fr 46%;
+  grid-template-columns: 1fr 58%;
 
   .media {
     order: 2;
+    margin-inline: 0 calc(-1 * var(--pad));
   }
 }
 
+// Širina 100%: visina ne sme da suzi sliku preko razmere, samo se iseče.
 .frame {
-  position: relative;
+  width: 100%;
   aspect-ratio: 5 / 6;
-  overflow: hidden;
-
-  img {
-    object-fit: cover;
-  }
+  max-height: 92svh;
 }
 
 .body {
@@ -37,10 +40,6 @@
   :global(.body-text) {
     margin-top: clamp(20px, 2.4vw, 36px);
   }
-}
-
-.title {
-  font-size: var(--h-section);
 }
 
 .includesLabel {
@@ -57,52 +56,18 @@
   }
 }
 
-.note {
-  margin-top: clamp(28px, 3vw, 44px);
-
-  p {
-    margin-bottom: 18px;
-    font-size: var(--fs-lead);
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: var(--track);
-    text-transform: uppercase;
-  }
-}
-
 .process {
   padding: clamp(80px, 12svh, 150px) var(--pad) clamp(90px, 14svh, 170px);
   background: var(--cream);
-
-  header :global(.heading) {
-    margin-top: 12px;
-  }
 }
 
+// Koraci rada: veći razmak između redova (i na telefonu) i uži tekst.
 .steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: clamp(40px, 6svh, 72px) var(--gutter);
   margin-top: clamp(48px, 8svh, 96px);
-  list-style: none;
-
-  li {
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
-  }
-
-  h3 {
-    margin-bottom: 12px;
-    font-size: var(--h-sub);
-    line-height: 1.18;
-    letter-spacing: var(--track);
-    text-transform: uppercase;
-  }
 
   p {
     max-width: 360px;
-    line-height: 1.4;
-    color: var(--text);
   }
 }
 
@@ -111,12 +76,10 @@
   .reverse {
     grid-template-columns: 1fr;
 
+    // Na telefonu slika ide od ivice do ivice.
     .media {
       order: 0;
+      margin-inline: calc(-1 * var(--pad));
     }
-  }
-
-  .steps {
-    grid-template-columns: 1fr;
   }
 }

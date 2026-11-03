@@ -1,3 +1,5 @@
+@use "../../styles/type";
+
 .button {
   position: fixed;
   inset-inline-end: clamp(16px, 1.6vw, 28px);
@@ -11,8 +13,7 @@
   background: var(--ink);
   color: #fff;
   font-size: 13px;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps;
   box-shadow: 0 10px 30px rgba(20, 19, 17, 0.25);
   transition:
     transform 0.4s var(--ease),

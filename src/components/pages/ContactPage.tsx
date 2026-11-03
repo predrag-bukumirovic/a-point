@@ -1,9 +1,14 @@
-import Image from "next/image";
 import { dictionary } from "@/content";
-import { ContactMethods } from "../Contact";
-import EnquiryForm from "../EnquiryForm";
-import SiteFrame from "../SiteFrame";
-import { Heading, delay } from "../ui";
+import SiteFrame from "@/components/layout/SiteFrame";
+import EnquiryForm from "@/components/sections/EnquiryForm";
+import FaqList from "@/components/sections/FaqList";
+import {
+  ContactMethods,
+  Media,
+  SectionHead,
+  Studios,
+  delay,
+} from "@/components/ui";
 import styles from "./ContactPage.module.scss";
 
 export default function ContactPage() {
@@ -22,8 +27,12 @@ export default function ContactPage() {
     <SiteFrame header="solid">
       <section className={styles.top}>
         <div className={styles.intro} data-reveal>
-          <p className="label r-fade">{contact.label}</p>
-          <Heading as="h1" lines={contact.lines} />
+          <SectionHead
+            as="h1"
+            label={contact.label}
+            lines={contact.lines}
+            reveal={false}
+          />
           <p className="body-text r-fade" style={delay(0.3)}>
             {contact.text}
           </p>
@@ -37,10 +46,11 @@ export default function ContactPage() {
         </div>
 
         <div className={styles.formCard}>
-          <div data-reveal>
-            <p className="label r-fade">{contact.form.label}</p>
-            <Heading lines={contact.form.lines} className={styles.formTitle} />
-          </div>
+          <SectionHead
+            label={contact.form.label}
+            lines={contact.form.lines}
+            className={styles.formHead}
+          />
           <EnquiryForm form={contact.form} privacyHref="/privacy" />
         </div>
       </section>
@@ -50,19 +60,11 @@ export default function ContactPage() {
           <div>
             <p className="label r-fade">{contact.studiosLabel}</p>
             <ul className={styles.studios}>
-              {contact.studios.map((studio, i) => (
-                <li
-                  key={studio.city}
-                  className="r-fade"
-                  style={delay(0.08 + i * 0.08)}
-                >
-                  <span className={styles.city}>{studio.city}</span>
-                  <span className={styles.meta}>{studio.country}</span>
-                  {studio.address && (
-                    <span className={styles.meta}>{studio.address}</span>
-                  )}
-                </li>
-              ))}
+              <Studios
+                cityClassName={styles.city}
+                metaClassName={styles.meta}
+                start={0.08}
+              />
             </ul>
           </div>
 
@@ -99,38 +101,19 @@ export default function ContactPage() {
       </div>
 
       <section className={styles.faq}>
-        <div className={styles.faqHead}>
-          <div data-reveal>
-            <p className="label r-fade">{c.faq.label}</p>
-            <Heading lines={c.faq.lines} />
-          </div>
+        <div>
+          <SectionHead label={c.faq.label} lines={c.faq.lines} />
           <div className={styles.faqMedia} data-reveal>
-            <div className={`${styles.frame} r-img`} style={delay(0.2)}>
-              <Image
-                src={c.image.src}
-                alt={c.image.alt}
-                fill
-                sizes="(max-width: 900px) 100vw, 30vw"
-                placeholder="blur"
-              />
-            </div>
+            <Media
+              image={c.image}
+              sizes="(max-width: 900px) 100vw, 30vw"
+              className={styles.frame}
+              style={delay(0.2)}
+              reveal
+            />
           </div>
         </div>
-        <div className={styles.questions} data-reveal>
-          {c.faq.items.map((item, i) => (
-            <details
-              key={item.q}
-              className="r-fade"
-              style={delay(0.1 + i * 0.07)}
-            >
-              <summary>
-                {item.q}
-                <span className={styles.plus} aria-hidden="true" />
-              </summary>
-              <p>{item.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqList items={c.faq.items} />
       </section>
 
       <script

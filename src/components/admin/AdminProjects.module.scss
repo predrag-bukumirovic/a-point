@@ -1,3 +1,5 @@
+@use "../../styles/type";
+
 // Kartice kao u meniju sajta: siva slova, izabrana tamna sa kratkom crtom ispod.
 .tabs {
   display: flex;
@@ -99,8 +101,7 @@
   align-items: center;
   gap: 6px 10px;
   font-size: 12px;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps;
 }
 
 // Objavljen: puna tačka; nacrt: prazan krug.
@@ -127,8 +128,7 @@
   align-items: center;
   gap: 22px;
   font-size: 12px;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps;
 
   a,
   button {

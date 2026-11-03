@@ -41,6 +41,7 @@ export default function JsonLd() {
       "United Arab Emirates",
       "Middle East",
       "Cyprus",
+      "Serbia",
     ],
     knowsAbout: [
       "Architecture",
@@ -60,6 +61,11 @@ export default function JsonLd() {
         "@type": "PostalAddress",
         addressLocality: "Dubai",
         addressCountry: "AE",
+      },
+      {
+        "@type": "PostalAddress",
+        addressLocality: "Belgrade",
+        addressCountry: "RS",
       },
       {
         "@type": "PostalAddress",

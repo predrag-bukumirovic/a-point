@@ -1,13 +1,19 @@
-import Image from "next/image";
 import { dictionary } from "@/content";
-import CtaBand from "../CtaBand";
-import PageHero from "../PageHero";
-import SiteFrame from "../SiteFrame";
-import { Heading, TextLink, delay } from "../ui";
+import SiteFrame from "@/components/layout/SiteFrame";
+import CtaBand from "@/components/sections/CtaBand";
+import PageHero from "@/components/sections/PageHero";
+import {
+  Heading,
+  InfoList,
+  Media,
+  SectionHead,
+  cx,
+  delay,
+} from "@/components/ui";
 import styles from "./ServicesPage.module.scss";
 
 export default function ServicesPage() {
-  const { servicesPage: s, ui } = dictionary;
+  const { servicesPage: s } = dictionary;
 
   return (
     <SiteFrame>
@@ -23,21 +29,18 @@ export default function ServicesPage() {
           <article
             key={item.id}
             id={item.id}
-            className={`${styles.service} ${i % 2 ? styles.reverse : ""}`}
+            className={cx(styles.service, i % 2 === 1 && styles.reverse)}
           >
             <div className={styles.media} data-reveal>
-              <div className={`${styles.frame} r-img`}>
-                <Image
-                  src={item.image.src}
-                  alt={item.image.alt}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 46vw"
-                  placeholder="blur"
-                />
-              </div>
+              <Media
+                image={item.image}
+                sizes="(max-width: 900px) 100vw, 64vw"
+                className={styles.frame}
+                reveal
+              />
             </div>
             <div className={styles.body} data-reveal>
-              <Heading lines={[item.title]} className={styles.title} />
+              <Heading lines={[item.title]} />
               <p className="body-text r-fade" style={delay(0.25)}>
                 {item.text}
               </p>
@@ -52,37 +55,20 @@ export default function ServicesPage() {
                   <li key={x}>{x}</li>
                 ))}
               </ul>
-              {item.note && (
-                <div className={`${styles.note} r-fade`} style={delay(0.5)}>
-                  <p>{item.note}</p>
-                  <TextLink
-                    href="/projects/central-park-plaza"
-                    label={ui.viewProject}
-                  />
-                </div>
-              )}
             </div>
           </article>
         ))}
       </div>
 
       <section className={styles.process}>
-        <header data-reveal>
-          <p className="label r-fade">{s.process.label}</p>
-          <Heading lines={s.process.lines} />
-        </header>
-        <ol className={styles.steps} data-reveal>
-          {s.process.steps.map((step, i) => (
-            <li
-              key={step.title}
-              className="r-fade"
-              style={delay(0.1 + i * 0.08)}
-            >
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
+        <SectionHead label={s.process.label} lines={s.process.lines} />
+        <InfoList
+          items={s.process.steps}
+          className={styles.steps}
+          start={0.1}
+          step={0.08}
+          ordered
+        />
       </section>
 
       <CtaBand />

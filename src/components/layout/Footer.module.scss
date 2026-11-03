@@ -1,3 +1,5 @@
+@use "../../styles/type";
+
 .footer {
   padding: clamp(56px, 6vw, 96px) var(--pad) 0;
   background: var(--paper);
@@ -33,9 +35,7 @@
 
 .label {
   margin-bottom: 14px;
-  font-size: var(--fs-body);
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.label;
   color: var(--ink);
 }
 
@@ -46,9 +46,7 @@
   }
 
   li {
-    font-size: var(--fs-body);
-    letter-spacing: var(--track);
-    text-transform: uppercase;
+    @include type.caps-text;
   }
 }
 
@@ -68,11 +66,6 @@
 .lower {
   text-transform: none !important;
   letter-spacing: normal !important;
-}
-
-.country {
-  display: block;
-  font-size: 13px;
 }
 
 .postal {

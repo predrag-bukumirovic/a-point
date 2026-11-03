@@ -1,3 +1,5 @@
+@use "../../styles/type";
+
 // Boja grešaka — jedini tekst na sajtu koji nije crn ili beo, da se validacija vidi.
 $error: #b3261e;
 
@@ -26,9 +28,7 @@ $error: #b3261e;
 }
 
 .caption {
-  font-size: 12px;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.label;
 }
 
 .field input,
@@ -133,9 +133,7 @@ $error: #b3261e;
   border: 1px solid var(--ink);
   background: var(--ink);
   color: #fff;
-  font-size: var(--fs-body);
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps-text;
   cursor: pointer;
   transition:
     background-color 0.4s var(--ease),

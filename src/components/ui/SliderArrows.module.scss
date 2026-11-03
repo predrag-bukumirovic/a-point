@@ -1,0 +1,27 @@
+.arrows {
+  display: flex;
+  gap: 6px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition:
+      border-color 0.3s,
+      background-color 0.3s,
+      color 0.3s;
+
+    &:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+  }
+}
+
+.flip {
+  transform: scaleX(-1);
+}

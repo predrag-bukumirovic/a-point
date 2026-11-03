@@ -1,17 +1,17 @@
 import { dictionary } from "@/content";
-import { getFeaturedProjects } from "@/content/projects";
-import About from "../About";
-import Contact from "../Contact";
-import Hero from "../Hero";
-import InstagramFeed from "../InstagramFeed";
-import Projects from "../Projects";
-import Services from "../Services";
-import SiteFrame from "../SiteFrame";
+import { getFeaturedProjects, projectHref } from "@/content/projects";
+import SiteFrame from "@/components/layout/SiteFrame";
+import About from "@/components/sections/home/About";
+import Contact from "@/components/sections/home/Contact";
+import FeaturedProjects from "@/components/sections/home/FeaturedProjects";
+import Hero from "@/components/sections/home/Hero";
+import InstagramFeed from "@/components/sections/home/InstagramFeed";
+import Services from "@/components/sections/home/Services";
 
 export default function HomePage() {
   const { home, ui } = dictionary;
   const featured = getFeaturedProjects().map((p) => ({
-    href: `/projects/${p.slug}`,
+    href: projectHref(p.slug),
     place: p.location,
     title: p.title,
     text: p.summary,
@@ -24,7 +24,7 @@ export default function HomePage() {
     <SiteFrame>
       <Hero />
       <About />
-      <Projects
+      <FeaturedProjects
         items={featured}
         labels={{
           label: home.featured.label,

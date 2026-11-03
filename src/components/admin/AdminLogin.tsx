@@ -8,8 +8,8 @@ import { dictionary } from "@/content";
 import { admin } from "@/content/admin";
 import { studioHero } from "@/content/media";
 import { DEMO_LOGIN, signIn } from "@/lib/admin/session";
-import Logo from "../Logo";
-import { Plus } from "../ui";
+import Logo from "@/components/layout/Logo";
+import { Plus } from "@/components/ui/icons";
 import ui from "./admin.module.scss";
 import styles from "./AdminLogin.module.scss";
 

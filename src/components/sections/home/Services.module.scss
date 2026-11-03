@@ -1,58 +1,23 @@
+@use "../../../styles/type";
+
 .services {
   padding-bottom: var(--space);
 }
 
-/* ---------- Fotografija sa uvodom ---------- */
-
 .banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: min(100svh, 54vw);
-  padding: clamp(80px, 8vw, 140px) var(--gutter);
-  overflow: hidden;
-  background: var(--dark);
-  color: #fff;
-}
-
-.bg {
-  position: absolute;
-  inset: 0;
-
-  img {
-    object-fit: cover;
-  }
-}
-
-.shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
+  --banner-height: min(100svh, 54vw);
+  --banner-height-mobile: min(820px, 100svh);
+  --banner-shade: linear-gradient(
     90deg,
     rgba(0, 0, 0, 0.5) 0%,
     rgba(0, 0, 0, 0.12) 60%,
     rgba(0, 0, 0, 0) 100%
   );
-}
-
-.intro {
-  position: relative;
-  display: grid;
-  justify-items: start;
-  gap: 22px;
-  width: min(41%, 600px);
-}
-
-.label {
-  font-size: var(--fs-body);
-  letter-spacing: var(--track);
-  text-transform: uppercase;
-}
-
-.text {
-  max-width: 30em;
-  font-size: var(--fs-body);
-  line-height: 1.4;
+  --banner-shade-mobile: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.66) 0%,
+    rgba(0, 0, 0, 0.1) 70%
+  );
 }
 
 /* ---------- Četiri usluge ---------- */
@@ -78,14 +43,10 @@
 }
 
 .image {
-  position: relative;
   aspect-ratio: 3 / 4;
   margin-bottom: 6px;
-  overflow: hidden;
-  background: var(--cream);
 
   img {
-    object-fit: cover;
     transition: transform 1.4s var(--ease);
   }
 }
@@ -94,24 +55,12 @@
   transform: scale(1.04);
 }
 
-.row {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
+.title {
   padding-top: 14px;
   border-top: 1px solid var(--line);
-
-  h3 {
-    font-size: clamp(16px, 0.8rem + 0.4vw, 20px);
-    line-height: 1.18;
-    letter-spacing: var(--track);
-    text-transform: uppercase;
-  }
-}
-
-.num {
-  font-size: 12px;
-  letter-spacing: var(--track);
+  font-size: clamp(16px, 0.8rem + 0.4vw, 20px);
+  line-height: 1.18;
+  @include type.caps;
 }
 
 .note {
@@ -122,26 +71,6 @@
 @media (max-width: 1000px) {
   .list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  .banner {
-    align-items: flex-end;
-    min-height: min(820px, 100svh);
-    padding-bottom: 48px;
-  }
-
-  .shade {
-    background: linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.66) 0%,
-      rgba(0, 0, 0, 0.1) 70%
-    );
-  }
-
-  .intro {
-    width: 100%;
   }
 }
 

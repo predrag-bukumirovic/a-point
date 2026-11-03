@@ -1,3 +1,5 @@
+@use "../../styles/type";
+
 .header {
   position: sticky;
   top: 0;
@@ -32,8 +34,7 @@
   border-inline-start: 1px solid var(--line);
   font-size: 12px;
   line-height: 30px;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps;
 }
 
 .nav {
@@ -41,8 +42,7 @@
   align-items: center;
   gap: clamp(16px, 2.4vw, 36px);
   font-size: 12px;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps;
 
   a,
   button {

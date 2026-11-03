@@ -1,0 +1,54 @@
+.methods {
+  margin-top: 18px;
+  border-top: 1px solid var(--sand);
+}
+
+.method {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.6fr) 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(18px, 2vw, 28px) 0;
+  border-bottom: 1px solid var(--sand);
+  transition: padding 0.5s var(--ease);
+
+  &:hover {
+    padding-inline-start: 12px;
+
+    .arrow {
+      transform: translateX(6px);
+    }
+  }
+}
+
+.value {
+  font-size: var(--h-sub);
+  line-height: 1.18;
+  word-break: break-word;
+}
+
+.arrow {
+  transition: transform 0.5s var(--ease);
+}
+
+// Manji redovi na kontakt strani, gde stoje pored forme.
+.compact {
+  .method {
+    padding: clamp(14px, 1.4vw, 20px) 0;
+  }
+
+  .value {
+    font-size: clamp(16px, 0.85rem + 0.5vw, 20px);
+  }
+}
+
+@media (max-width: 900px) {
+  .method {
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+
+    :global(.label) {
+      grid-column: 1 / -1;
+    }
+  }
+}

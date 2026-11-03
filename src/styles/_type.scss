@@ -1,0 +1,29 @@
+// Tipografija koja se ponavlja. U komponentama se koristi klasa iz
+// globals.scss (.subheading, .label, .caps); mixin samo gde klasa ne može da se doda.
+
+// Verzal sa razmakom slova (natpisi, linkovi, naslovi).
+@mixin caps {
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+}
+
+@mixin subheading {
+  font-size: var(--h-sub);
+  line-height: 1.18;
+  @include caps;
+}
+
+// Mali naslov (MENU, STUDIOS, YEAR…): manji, deblji i razmaknutiji od linkova
+// i teksta ispod njega, da se razlikuju bez sive boje.
+@mixin label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+// Verzal iste veličine kao tekst: linkovi, dugmad, meta podaci.
+@mixin caps-text {
+  font-size: var(--fs-body);
+  @include caps;
+}

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { dictionary } from "@/content";
-import { getProjects } from "@/content/projects";
+import { getProjects, projectHref } from "@/content/projects";
 import Footer from "./Footer";
 import Header from "./Header";
 import SmoothScroll from "./SmoothScroll";
@@ -15,7 +15,7 @@ export default function SiteFrame({
 }) {
   const { nav, ui, servicesPage } = dictionary;
   const projects = getProjects().map((p) => ({
-    href: `/projects/${p.slug}`,
+    href: projectHref(p.slug),
     title: p.title,
     image: p.cover.src,
   }));

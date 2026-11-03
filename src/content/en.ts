@@ -8,7 +8,7 @@ export const en = {
     title: "A Point — Architecture & Interior Design Studio in Dubai",
     template: "%s | A Point",
     description:
-      "A Point is an architecture and interior design studio in Dubai and Limassol, established in 2011, specialising in high-end residential developments and private villas.",
+      "A Point is an architecture and interior design studio in Dubai, Belgrade and Limassol, established in 2011, specialising in high-end residential developments and private villas.",
     ogLocale: "en_AE",
     ogAlt: "A Point — Interior · Design · Architecture",
   },
@@ -52,7 +52,7 @@ export const en = {
   home: {
     hero: {
       lines: ["Spatial clarity.", "Precision.", "Context."],
-      text: "Architecture and interior design studio in Dubai and Limassol, specialising in high-end residential developments and private villas.",
+      text: "Architecture and interior design studio in Dubai, Belgrade and Limassol, specialising in high-end residential developments and private villas.",
       cta: { label: "Start a project", href: "/contact" },
       image: {
         wide: media.heroWide,
@@ -85,7 +85,7 @@ export const en = {
       lines: ["From plan", "to detail"],
       text: "Architecture, interiors and design development under one roof — coordinated from the first sketch to the final detail.",
       cta: { label: "Our services", href: "/services" },
-      note: "Private villas, residences and developments — Dubai, Limassol and worldwide.",
+      note: "Private villas, residences and developments — Dubai, Belgrade, Limassol and worldwide.",
       background: { src: media.servicesBg, alt: "" },
       items: [
         {
@@ -183,8 +183,9 @@ export const en = {
     studiosLabel: "Studios",
     // Adresa studija (ulica, zgrada) — upisati kad bude poznata; prazna se ne prikazuje.
     studios: [
-      { city: "Dubai", country: "United Arab Emirates", address: "" },
-      { city: "Limassol", country: "Cyprus", address: "" },
+      { city: "Dubai", address: "" },
+      { city: "Belgrade", address: "" },
+      { city: "Limassol", address: "" },
     ],
     form: {
       label: "Enquiry",
@@ -245,9 +246,9 @@ export const en = {
 
   contactPage: {
     meta: {
-      title: "Contact — Studios in Dubai & Limassol",
+      title: "Contact — Studios in Dubai, Belgrade & Limassol",
       description:
-        "Contact A Point, architecture and interior design studio in Dubai and Limassol. Tell us about your villa, residence or development.",
+        "Contact A Point, architecture and interior design studio in Dubai, Belgrade and Limassol. Tell us about your villa, residence or development.",
     },
     image: {
       src: media.contactImage,
@@ -259,7 +260,7 @@ export const en = {
       items: [
         {
           q: "Where do you work?",
-          a: "Our studios are in Dubai and Limassol. We work on projects across the UAE and the wider region, and take on selected projects worldwide.",
+          a: "Our studios are in Dubai, Belgrade and Limassol. We work on projects across the UAE and the wider region, and take on selected projects worldwide.",
         },
         {
           q: "Which projects do you take on?",
@@ -285,7 +286,7 @@ export const en = {
     meta: {
       title: "About Us — Architects & Interior Designers, Dubai",
       description:
-        "A Point is an architecture and interior design studio in Dubai and Limassol. Our work is guided by spatial clarity, precision and context.",
+        "A Point is an architecture and interior design studio in Dubai, Belgrade and Limassol. Our work is guided by spatial clarity, precision and context.",
     },
     hero: {
       label: "About",
@@ -363,7 +364,7 @@ export const en = {
         },
         {
           title: "Context",
-          text: "Climate, light, culture and the way our clients live shape each design. The result belongs to its place — in Dubai, Limassol or anywhere else.",
+          text: "Climate, light, culture and the way our clients live shape each design. The result belongs to its place — in Dubai, Belgrade, Limassol or anywhere else.",
         },
       ],
     },
@@ -381,8 +382,8 @@ export const en = {
     },
     locations: {
       label: "Studios",
-      lines: ["Dubai · Limassol"],
-      text: "From our studios in Dubai and Limassol we work with clients across the region and around the world.",
+      lines: ["Dubai · Belgrade · Limassol"],
+      text: "From our studios in Dubai, Belgrade and Limassol we work with clients across the region and around the world.",
       image: { src: media.studioLocations, alt: "" },
     },
   },
@@ -418,7 +419,6 @@ export const en = {
           src: media.servicesArchitecture,
           alt: "Lounge with garden views and a stone feature wall, Ajman Villa",
         },
-        note: "",
       },
       {
         id: "interior-design",
@@ -435,7 +435,6 @@ export const en = {
           src: media.servicesInterior,
           alt: "Dining room with a sculptural brass chandelier, Khalid Villa",
         },
-        note: "",
       },
       {
         id: "visualisation",
@@ -451,7 +450,6 @@ export const en = {
           src: media.servicesDetailing,
           alt: "Bathroom with a living green wall, Khalid Villa",
         },
-        note: "",
       },
       {
         id: "developments",
@@ -467,7 +465,6 @@ export const en = {
           src: media.servicesDevelopments,
           alt: "Lobby of Central Park Plaza with a tree and a sculptural staircase",
         },
-        note: "Interior design consultant for Central Park Plaza by DHRE.",
       },
     ],
     process: {
@@ -573,7 +570,7 @@ export const en = {
     sections: [
       {
         title: "Who we are",
-        text: "This website is operated by A Point I.D.A (P.O. Box 331208, Ras Al Khaimah, United Arab Emirates), an architecture and interior design studio with studios in Dubai and Limassol. You can reach us at info@a-pnt.com.",
+        text: "This website is operated by A Point I.D.A (P.O. Box 331208, Ras Al Khaimah, United Arab Emirates), an architecture and interior design studio with studios in Dubai, Belgrade and Limassol. You can reach us at info@a-pnt.com.",
       },
       {
         title: "What we collect",

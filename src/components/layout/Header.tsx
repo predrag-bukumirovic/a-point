@@ -14,7 +14,8 @@ import {
 import { createPortal } from "react-dom";
 import type { Dictionary } from "@/content";
 import * as media from "@/content/media";
-import { CONTACT, telHref } from "@/content/site";
+import { CONTACT, LINKS } from "@/content/site";
+import { EXTERNAL } from "@/components/ui/external";
 import Logo from "./Logo";
 import { getLenis } from "./SmoothScroll";
 import styles from "./Header.module.scss";
@@ -291,19 +292,11 @@ export default function Header({
                   ))}
                 </div>
                 <div className={styles.reach}>
-                  <a
-                    href={CONTACT.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href={CONTACT.instagram} {...EXTERNAL}>
                     {labels.instagram}
                   </a>
-                  {CONTACT.email && (
-                    <a href={`mailto:${CONTACT.email}`}>{labels.email}</a>
-                  )}
-                  {CONTACT.phone && (
-                    <a href={telHref(CONTACT.phone)}>{labels.call}</a>
-                  )}
+                  {LINKS.email && <a href={LINKS.email}>{labels.email}</a>}
+                  {LINKS.phone && <a href={LINKS.phone}>{labels.call}</a>}
                 </div>
               </div>
             </div>

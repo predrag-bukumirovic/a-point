@@ -2,10 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import type { Img } from "@/content/site";
-import { Arrow, Heading, TextLink, delay } from "./ui";
-import styles from "./Projects.module.scss";
+import SectionHead from "@/components/ui/SectionHead";
+import SliderArrows from "@/components/ui/SliderArrows";
+import TextLink from "@/components/ui/TextLink";
+import { delay } from "@/components/ui/delay";
+import { useSlider } from "@/components/ui/useSlider";
+import styles from "./FeaturedProjects.module.scss";
 
 export type FeaturedItem = {
   href: string;
@@ -26,19 +30,15 @@ export type FeaturedLabels = {
   all: { label: string; href: string };
 };
 
-export default function Projects({
+export default function FeaturedProjects({
   items,
   labels,
 }: {
   items: FeaturedItem[];
   labels: FeaturedLabels;
 }) {
-  const [{ index, moved }, setSlide] = useState({ index: 0, moved: false });
-  const touchX = useRef<number | null>(null);
+  const { index, moved, goTo, swipe } = useSlider(items.length);
   const item = items[index];
-
-  const goTo = (i: number) =>
-    setSlide({ index: (i + items.length) % items.length, moved: true });
 
   return (
     <section
@@ -46,30 +46,17 @@ export default function Projects({
       aria-roledescription="carousel"
       aria-label={labels.lines.join(" ")}
     >
-      <header className={styles.head} data-reveal>
-        <div className={styles.headTitle}>
-          <p className="label r-fade">{labels.label}</p>
-          <Heading lines={labels.lines} />
-        </div>
+      <div className={styles.head} data-reveal>
+        <SectionHead label={labels.label} lines={labels.lines} reveal={false} />
         <TextLink
           href={labels.all.href}
           label={labels.all.label}
           className="r-fade"
           style={delay(0.3)}
         />
-      </header>
+      </div>
 
-      <div
-        className={styles.viewport}
-        data-reveal
-        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-        onTouchEnd={(e) => {
-          if (touchX.current === null) return;
-          const dx = e.changedTouches[0].clientX - touchX.current;
-          if (Math.abs(dx) > 40) goTo(index + (dx < 0 ? 1 : -1));
-          touchX.current = null;
-        }}
-      >
+      <div className={styles.viewport} data-reveal {...swipe}>
         <div className="r-fade">
           <ul
             className={styles.track}
@@ -120,7 +107,7 @@ export default function Projects({
             <span aria-hidden="true"> · </span>
             {item.note}
           </p>
-          <h3 className={styles.title}>
+          <h3 className="subheading">
             <Link href={item.href}>{item.title}</Link>
           </h3>
           <p className={styles.text}>{item.text}</p>
@@ -140,22 +127,11 @@ export default function Projects({
               />
             ))}
           </div>
-          <div className={styles.arrows}>
-            <button
-              type="button"
-              onClick={() => goTo(index - 1)}
-              aria-label={labels.prev}
-            >
-              <Arrow className={styles.flip} />
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo(index + 1)}
-              aria-label={labels.next}
-            >
-              <Arrow />
-            </button>
-          </div>
+          <SliderArrows
+            onPrev={() => goTo(index - 1)}
+            onNext={() => goTo(index + 1)}
+            labels={labels}
+          />
         </div>
       </div>
     </section>

@@ -7,7 +7,6 @@
     clamp(48px, 8svh, 96px);
 
   :global(.heading) {
-    margin-top: 12px;
     font-size: var(--h-hero);
   }
 }
@@ -53,23 +52,15 @@
   gap: 24px var(--gutter);
   margin: clamp(40px, 6svh, 70px) 0 clamp(32px, 5svh, 56px);
 
-  :global(.heading) {
-    margin-top: 12px;
-  }
-
   :global(.body-text) {
     max-width: 380px;
   }
 }
 
 .image {
-  position: relative;
   aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: var(--cream);
 
   img {
-    object-fit: cover;
     transition: transform 1.4s var(--ease) !important;
   }
 }
@@ -87,10 +78,6 @@
 
 .title {
   margin-top: 10px;
-  font-size: var(--h-sub);
-  line-height: 1.18;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
 }
 
 .more {
@@ -100,8 +87,6 @@
   margin-top: 18px;
   padding-bottom: 5px;
   border-bottom: 1px solid currentColor;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
 
   :global(.arrow) {
     width: 18px;

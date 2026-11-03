@@ -1,6 +1,6 @@
 import { dictionary } from "@/content";
 import HeroVideo from "./HeroVideo";
-import { Heading, TextLink } from "./ui";
+import { Heading, TextLink } from "@/components/ui";
 import styles from "./Hero.module.scss";
 
 const VIDEO = { src: "/media/apoint.mp4", poster: "/media/apoint-poster.jpg" };

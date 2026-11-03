@@ -1,3 +1,5 @@
+@use "../../styles/type";
+
 .login {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(400px, 38%);
@@ -101,8 +103,7 @@
   inset-inline-end: 0;
   bottom: 10px;
   font-size: 12px;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps;
   transition: color 0.3s;
 
   &:hover {
@@ -113,8 +114,7 @@
 .back {
   width: min(100%, 400px);
   font-size: 12px;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  @include type.caps;
   transition: color 0.3s;
 
   &:hover {

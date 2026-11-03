@@ -1,6 +1,5 @@
-import Image from "next/image";
 import { dictionary } from "@/content";
-import { Heading, TextLink, delay } from "./ui";
+import { Banner, Media, SectionHead, TextLink, delay } from "@/components/ui";
 import styles from "./Services.module.scss";
 
 export default function Services() {
@@ -8,32 +7,22 @@ export default function Services() {
 
   return (
     <section className={styles.services}>
-      <div className={styles.banner}>
-        <div className={styles.bg}>
-          <Image
-            src={services.background.src}
-            alt={services.background.alt}
-            fill
-            sizes="100vw"
-            placeholder="blur"
-          />
-        </div>
-        <div className={styles.shade} />
-
-        <div className={styles.intro} data-reveal>
-          <p className={`${styles.label} r-fade`}>{services.label}</p>
-          <Heading lines={services.lines} />
-          <p className={`${styles.text} r-fade`} style={delay(0.35)}>
-            {services.text}
-          </p>
-          <TextLink
-            href={services.cta.href}
-            label={services.cta.label}
-            className="r-fade"
-            style={delay(0.5)}
-          />
-        </div>
-      </div>
+      <Banner image={services.background} className={styles.banner}>
+        <SectionHead
+          label={services.label}
+          lines={services.lines}
+          reveal={false}
+        />
+        <p className="r-fade" style={delay(0.35)}>
+          {services.text}
+        </p>
+        <TextLink
+          href={services.cta.href}
+          label={services.cta.label}
+          className="r-fade"
+          style={delay(0.5)}
+        />
+      </Banner>
 
       <ol className={styles.list} data-reveal>
         {services.items.map((item, i) => (
@@ -42,23 +31,18 @@ export default function Services() {
             className={`${styles.item} r-fade`}
             style={delay(0.1 + i * 0.1)}
           >
-            <div className={styles.image}>
-              <Image
-                src={item.image.src}
-                alt={item.image.alt}
-                fill
-                sizes="(max-width: 760px) 50vw, 24vw"
-              />
-            </div>
-            <div className={styles.row}>
-              <h3>{item.title}</h3>
-            </div>
+            <Media
+              image={item.image}
+              sizes="(max-width: 760px) 50vw, 24vw"
+              className={styles.image}
+            />
+            <h3 className={styles.title}>{item.title}</h3>
             <p>{item.text}</p>
           </li>
         ))}
       </ol>
 
-      <p className={`label ${styles.note}`}>{services.note}</p>
+      <p className={`caps ${styles.note}`}>{services.note}</p>
     </section>
   );
 }

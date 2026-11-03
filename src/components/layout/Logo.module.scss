@@ -5,6 +5,8 @@
   width: auto;
   aspect-ratio: 600 / 122;
   background-color: currentColor;
+  // Crni logo je 80% crne (zahtev klijenta); beli ostaje čisto beo.
+  background-color: color-mix(in srgb, currentColor 80%, #fff);
   -webkit-mask: var(--logo) center / 100% 100% no-repeat;
   mask: var(--logo) center / 100% 100% no-repeat;
 }

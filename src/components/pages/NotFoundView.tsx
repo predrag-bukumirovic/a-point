@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { dictionary } from "@/content";
-import SiteFrame from "../SiteFrame";
+import SiteFrame from "@/components/layout/SiteFrame";
 import styles from "./NotFoundView.module.scss";
 
 export default function NotFoundView() {

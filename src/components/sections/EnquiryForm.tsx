@@ -20,7 +20,7 @@ import {
   type FieldError,
   type FieldErrors,
 } from "@/lib/enquiry-rules";
-import { Plus } from "./ui";
+import { Plus } from "@/components/ui/icons";
 import styles from "./EnquiryForm.module.scss";
 
 type Form = Dictionary["contact"]["form"];
