@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { dictionary, lightboxLabels } from "@/content";
 import { projectHref, type Project } from "@/content/projects";
-import { SITE_URL } from "@/content/site";
 import SiteFrame from "@/components/layout/SiteFrame";
 import PageHero from "@/components/sections/PageHero";
 import ProjectImages from "@/components/sections/ProjectImages";
@@ -15,38 +14,7 @@ export default function ProjectPage({
   project: Project;
   next: Project;
 }) {
-  const { projectPage: t, nav } = dictionary;
-  const url = SITE_URL + projectHref(project.slug);
-  const crumbs = [
-    { name: nav.links[0].label, item: `${SITE_URL}/` },
-    { name: nav.links[2].label, item: `${SITE_URL}/projects` },
-    { name: project.title, item: url },
-  ];
-  const projectLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: crumbs.map((crumb, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          ...crumb,
-        })),
-      },
-      {
-        "@type": "CreativeWork",
-        "@id": `${url}#project`,
-        url,
-        name: project.title,
-        description: project.summary,
-        genre: project.category,
-        locationCreated: { "@type": "Place", name: project.location },
-        ...(project.year && { dateCreated: project.year }),
-        image: project.gallery.map((photo) => `${SITE_URL}${photo.src.src}`),
-        creator: { "@id": `${SITE_URL}/#studio` },
-      },
-    ],
-  };
+  const { projectPage: t } = dictionary;
 
   const facts = [
     ...(project.year ? [{ label: t.year, value: project.year }] : []),
@@ -121,13 +89,6 @@ export default function ProjectPage({
           <TextLink href="/projects" label={t.back} />
         </div>
       </section>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(projectLd).replace(/</g, "\\u003c"),
-        }}
-      />
     </SiteFrame>
   );
 }

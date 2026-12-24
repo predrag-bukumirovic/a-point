@@ -27,7 +27,7 @@
   }
 }
 
-// Link „preskoči na sadržaj“ — vidljiv samo pri navigaciji tastaturom.
+// Link „preskoči na sadržaj“ - vidljiv samo pri navigaciji tastaturom.
 .skip {
   position: absolute;
   inset-inline-start: var(--gutter);
@@ -255,7 +255,6 @@
   padding: 2px 0;
   font-size: 25px;
   line-height: 1.375;
-  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 

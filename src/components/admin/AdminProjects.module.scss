@@ -85,9 +85,8 @@
 
 .title {
   font-size: var(--h-sub);
-  font-weight: 300;
+  font-weight: var(--fw-light);
   line-height: 1.15;
-  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
@@ -136,7 +135,6 @@
     padding: 6px 0;
     font-size: inherit;
     font-weight: inherit;
-    letter-spacing: inherit;
     text-transform: inherit;
 
     &::after {

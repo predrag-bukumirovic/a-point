@@ -1,0 +1,67 @@
+.feature {
+  display: grid;
+  grid-template-columns: 58% 1fr;
+  gap: clamp(32px, 5vw, 100px);
+  align-items: center;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+// Slika ide do ivice ekrana sa svoje strane, tekst ostaje poravnat sa sadržajem.
+.media {
+  margin-inline-start: calc(-1 * var(--pad));
+}
+
+.reverse {
+  grid-template-columns: 1fr 58%;
+
+  .media {
+    order: 2;
+    margin-inline: 0 calc(-1 * var(--pad));
+  }
+}
+
+// Širina 100%: visina ne sme da suzi sliku preko razmere, samo se iseče.
+.frame {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  max-height: 92svh;
+}
+
+.body {
+  max-width: 520px;
+
+  :global(.body-text) {
+    margin-top: clamp(20px, 2.4vw, 36px);
+  }
+}
+
+.includesLabel {
+  margin-top: clamp(32px, 4vw, 52px);
+}
+
+.includes {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+
+  li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.more {
+  margin-top: clamp(20px, 2.4vw, 32px);
+}
+
+@media (max-width: 900px) {
+  .feature,
+  .reverse {
+    grid-template-columns: 1fr;
+
+    // Na telefonu slika ide od ivice do ivice.
+    .media {
+      order: 0;
+      margin-inline: calc(-1 * var(--pad));
+    }
+  }
+}

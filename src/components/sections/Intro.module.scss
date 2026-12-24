@@ -1,0 +1,54 @@
+@use "../../styles/type";
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: var(--gutter);
+  padding: clamp(80px, 14svh, 170px) var(--pad) clamp(60px, 10svh, 120px);
+}
+
+.statement {
+  font-weight: var(--fw-light);
+  font-size: var(--h-sub);
+  line-height: 1.18;
+  @include type.caps;
+  max-width: 1100px;
+}
+
+// Pasusi u dve kolone, uži od krupnog teksta iznad.
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px var(--gutter);
+  max-width: 1100px;
+  margin-top: clamp(32px, 5svh, 56px);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  margin-top: clamp(48px, 7svh, 90px);
+
+  div {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  dd {
+    @include type.subheading;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .intro,
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

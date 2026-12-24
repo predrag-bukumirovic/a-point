@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import { dictionary } from "@/content";
 import HeroVideo from "./HeroVideo";
 import { Heading, TextLink } from "@/components/ui";
@@ -8,6 +9,9 @@ const VIDEO = { src: "/media/apoint.mp4", poster: "/media/apoint-poster.jpg" };
 export default function Hero() {
   const { home, ui } = dictionary;
   const { hero } = home;
+
+  // Poster je prvo što se vidi (i ono po čemu Google meri brzinu učitavanja), pa ide odmah.
+  preload(VIDEO.poster, { as: "image", fetchPriority: "high" });
 
   return (
     <section className={styles.hero}>

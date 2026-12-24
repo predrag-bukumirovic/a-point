@@ -1,37 +1,5 @@
 @use "../../styles/type";
 
-.intro {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  gap: var(--gutter);
-  padding: clamp(80px, 14svh, 170px) var(--pad) clamp(60px, 10svh, 120px);
-}
-
-.statement {
-  font-weight: 300;
-  font-size: var(--h-sub);
-  line-height: 1.18;
-  @include type.caps;
-  max-width: 1100px;
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--gutter);
-  margin-top: clamp(48px, 7svh, 90px);
-
-  div {
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-  }
-
-  dd {
-    @include type.subheading;
-    margin-top: 10px;
-  }
-}
-
 /* ---------- Direktori ---------- */
 
 .team {
@@ -39,30 +7,50 @@
   background: var(--cream);
 }
 
+// Direktori stoje jedan pored drugog. Svaki zauzima dve kolone mreže tima
+// ispod, pa su fotografije poravnate sa portretima tima.
 .people {
   display: grid;
-  gap: clamp(56px, 7vw, 110px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(56px, 7vw, 110px) var(--gutter);
   margin-top: clamp(48px, 8svh, 96px);
 }
 
-// Jedan red po direktoru: fotografija | ime | biografija u dve kolone.
+// Fotografija | ime, uloga, email i ispod njih biografija u jednoj koloni,
+// da se tekst svakog direktora čita uz njegovu fotografiju.
+// Linija iznad se iscrta pri skrolu, a mišem se preko nje razvuče puna.
 .person {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 2fr);
-  grid-template-areas: "photo name bio";
-  gap: clamp(24px, 2.6vw, 48px) var(--gutter);
-  padding-top: clamp(24px, 2.4vw, 36px);
-  border-top: 1px solid var(--sand);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "photo name"
+    "photo bio";
+  grid-template-rows: auto 1fr;
+  gap: clamp(24px, 2.4vw, 36px) var(--gutter);
+  padding-top: clamp(20px, 2vw, 32px);
+  @include type.sweep-line(0 0 auto);
+
+  &::after {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.4s var(--ease);
+  }
+
+  &:global(.is-in)::after {
+    transform: none;
+  }
 }
 
+// Portreti su u boji na ekranu na dodir, a mišem crno-beli dok se ne pređe preko njih (ispod).
 .portrait {
-  grid-area: photo;
-  aspect-ratio: 1;
   background: #ddd;
+}
 
-  img {
-    filter: grayscale(1);
-  }
+.person .portrait {
+  grid-area: photo;
+  align-self: start;
+  aspect-ratio: 1;
 }
 
 .name {
@@ -77,22 +65,117 @@
 }
 
 .email {
-  margin-top: auto;
-  padding-top: 24px;
-  border-bottom: 1px solid var(--sand);
-  transition: border-color 0.4s var(--ease);
-
-  &:hover {
-    border-color: var(--ink);
-  }
+  position: relative;
+  margin-top: 18px;
+  padding-bottom: 6px;
+  @include type.sweep-line;
 }
 
 .bio {
   grid-area: bio;
   display: grid;
-  grid-template-columns: 1fr 1fr;
   align-content: start;
-  gap: 14px var(--gutter);
+  gap: 14px;
+  max-width: 34em;
+}
+
+/* ---------- Tim ---------- */
+
+// Nastavak sekcije direktora na istoj podlozi; razmak iznad daje .team.
+.staff {
+  padding: 0 var(--pad) clamp(80px, 12svh, 150px);
+  background: var(--cream);
+}
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 72px) var(--gutter);
+  margin-top: clamp(48px, 8svh, 96px);
+}
+
+.member .portrait {
+  aspect-ratio: 3 / 4;
+
+  // Fotografije su 2:3, pa se seče samo odozdo da glava ostane u kadru.
+  img {
+    object-position: 50% 0;
+  }
+}
+
+// Na ekranu na dodir ime i uloga stoje ispod fotografije.
+.caption {
+  margin-top: 18px;
+}
+
+// Mišem: fotografija prelazi iz crno-bele u boju i blago se približi,
+// a kod tima se ime i uloga pojave preko nje.
+@media (hover: hover) and (pointer: fine) {
+  // Zamenjuje prelaz iz globals.scss (.r-img), kao kod kartica projekata.
+  .portrait img {
+    filter: grayscale(1);
+    transition:
+      filter 0.8s var(--ease),
+      transform 1.4s var(--ease) !important;
+  }
+
+  .person:hover .portrait img {
+    filter: none;
+    transform: scale(1.04);
+  }
+
+  .members {
+    row-gap: var(--gutter);
+  }
+
+  .member {
+    position: relative;
+
+    // Senka odozdo, da se belo ime čita na fotografiji.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        0deg,
+        rgba(20, 19, 17, 0.6) 0%,
+        rgba(20, 19, 17, 0) 45%
+      );
+      opacity: 0;
+      transition: opacity 0.6s var(--ease);
+      pointer-events: none;
+    }
+  }
+
+  .caption {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    margin: 0;
+    padding: clamp(16px, 1.6vw, 28px);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.8s var(--ease);
+  }
+
+  .member:hover {
+    &::after,
+    .caption {
+      opacity: 1;
+    }
+
+    .caption {
+      transform: none;
+    }
+
+    .portrait img {
+      filter: none;
+      transform: scale(1.04);
+    }
+  }
 }
 
 /* ---------- Načela i klijenti ---------- */
@@ -191,42 +274,47 @@
   @include type.caps;
 }
 
+// Tim ima tri kolone: direktor je u jednom redu, fotografija u prvoj koloni,
+// a ime i biografija u druge dve.
 @media (max-width: 1200px) {
-  .person {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    grid-template-areas:
-      "photo name"
-      "photo bio";
-    grid-template-rows: auto 1fr;
+  .people {
+    grid-template-columns: 1fr;
   }
 
-  .bio {
-    grid-template-columns: 1fr;
-    max-width: 640px;
+  .person {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "photo name name"
+      "photo bio bio";
+  }
+
+  .members {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
-  .intro,
   .approach {
     grid-template-columns: 1fr;
   }
 
-  .facts {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
+  // Tim ima dve kolone: fotografija | ime, biografija ispod preko cele širine.
   .person {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-      "photo"
-      "name"
-      "bio";
+      "photo name"
+      "bio bio";
     grid-template-rows: none;
   }
 
-  .portrait {
-    width: min(60%, 280px);
+  .members {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person::after {
+    transform: none;
+    transition: none;
   }
 }

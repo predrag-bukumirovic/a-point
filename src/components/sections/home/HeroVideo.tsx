@@ -9,6 +9,17 @@ const subscribeMotion = (onChange: () => void) => {
   return () => query.removeEventListener("change", onChange);
 };
 
+// Smanjeno kretanje ili ušteda podataka (Data Saver): video ne kreće sam, ostaje poster.
+const preferStill = () =>
+  window.matchMedia(REDUCED_MOTION).matches ||
+  (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    ?.saveData === true;
+
+const subscribeLoad = (onChange: () => void) => {
+  window.addEventListener("load", onChange);
+  return () => window.removeEventListener("load", onChange);
+};
+
 export default function HeroVideo({
   src,
   poster,
@@ -23,36 +34,41 @@ export default function HeroVideo({
   labels: { pause: string; play: string };
 }) {
   const video = useRef<HTMLVideoElement>(null);
-  const reduced = useSyncExternalStore(
-    subscribeMotion,
-    () => window.matchMedia(REDUCED_MOTION).matches,
+  const still = useSyncExternalStore(subscribeMotion, preferStill, () => false);
+  const pageLoaded = useSyncExternalStore(
+    subscribeLoad,
+    () => document.readyState === "complete",
     () => false,
   );
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
-  const paused = userPaused ?? reduced;
+  const [attached, setAttached] = useState(false);
+  const paused = userPaused ?? still;
+
+  // Video (~5 MB) se kači tek kad se strana učita i kad treba da ide, da ne
+  // usporava poster i ostatak strane; jednom zakačen, ostaje i na pauzi.
+  const videoSrc = attached || (pageLoaded && !paused) ? src : undefined;
 
   useEffect(() => {
     const v = video.current;
-    if (!v) return;
+    if (!v || !videoSrc) return;
     if (paused) v.pause();
     else v.play().catch(() => setUserPaused(true));
-  }, [paused]);
+  }, [paused, videoSrc]);
 
   return (
     <>
       <video
         ref={video}
         className={className}
+        src={videoSrc}
         poster={poster}
-        autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
-      >
-        <source src={src} type="video/mp4" />
-      </video>
+        onLoadStart={() => setAttached(true)}
+      />
       <button
         type="button"
         className={buttonClassName}

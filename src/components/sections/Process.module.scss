@@ -1,0 +1,14 @@
+.process {
+  padding: clamp(80px, 12svh, 150px) var(--pad) clamp(90px, 14svh, 170px);
+  background: var(--cream);
+}
+
+// Koraci rada: veći razmak između redova (i na telefonu) i uži tekst.
+.steps {
+  gap: clamp(40px, 6svh, 72px) var(--gutter);
+  margin-top: clamp(48px, 8svh, 96px);
+
+  p {
+    max-width: 360px;
+  }
+}

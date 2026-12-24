@@ -28,7 +28,7 @@
 
 .columns {
   display: grid;
-  grid-template-columns: repeat(3, auto);
+  grid-template-columns: repeat(4, auto);
   gap: 36px clamp(28px, 3.6vw, 72px);
   flex: none;
 }
@@ -43,6 +43,11 @@
   ul {
     display: grid;
     gap: 6px;
+  }
+
+  // Telefon i mejl odvojeni od gradova studija.
+  ul + ul {
+    margin-top: 16px;
   }
 
   li {
@@ -65,7 +70,6 @@
 // Email adresa ostaje malim slovima.
 .lower {
   text-transform: none !important;
-  letter-spacing: normal !important;
 }
 
 .postal {
@@ -74,7 +78,6 @@
   span {
     display: block;
     font-size: 13px;
-    letter-spacing: normal;
     text-transform: none;
   }
 }
@@ -90,7 +93,7 @@
   flex-wrap: wrap;
   gap: 10px 32px;
   padding: 24px 0 28px;
-  font-size: 13px;
+  font-size: 11px;
 }
 
 .legal {
@@ -108,17 +111,18 @@
     flex-direction: column;
   }
 
-  .footer .logo {
+  // Logo nema svoju širinu, pa je dobija od linka (inače bi bio širok 0).
+  .logoLink {
     width: min(100%, 520px);
+  }
+
+  .footer .logo {
+    width: 100%;
   }
 }
 
 @media (max-width: 640px) {
   .columns {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .group:last-of-type {
-    grid-column: 1 / -1;
   }
 }

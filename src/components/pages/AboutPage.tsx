@@ -1,9 +1,9 @@
 import { dictionary } from "@/content";
 import SiteFrame from "@/components/layout/SiteFrame";
 import CtaBand from "@/components/sections/CtaBand";
+import Intro from "@/components/sections/Intro";
 import PageHero from "@/components/sections/PageHero";
 import {
-  Facts,
   InfoList,
   Media,
   Paragraphs,
@@ -12,6 +12,23 @@ import {
   delay,
 } from "@/components/ui";
 import styles from "./AboutPage.module.scss";
+
+// Portreti direktora i tima su široki jednu kolonu mreže (4, 3 ili 2 kolone).
+const PORTRAIT_SIZES = "(max-width: 900px) 50vw, (max-width: 1200px) 33vw, 25vw";
+
+/** Ime i uloga uz portret (direktori i tim). */
+function PersonTitle({ name, role }: { name: string; role: string }) {
+  return (
+    <>
+      <h3 className="subheading r-fade" style={delay(0.15)}>
+        {name}
+      </h3>
+      <p className={`caps ${styles.role} r-fade`} style={delay(0.2)}>
+        {role}
+      </p>
+    </>
+  );
+}
 
 export default function AboutPage() {
   const { aboutPage: s } = dictionary;
@@ -25,20 +42,7 @@ export default function AboutPage() {
         text={s.hero.text}
       />
 
-      <section className={styles.intro} data-reveal>
-        <p className="label r-fade">{s.intro.label}</p>
-        <div>
-          <p className={`${styles.statement} r-fade`} style={delay(0.15)}>
-            {s.intro.text}
-          </p>
-          <Facts
-            items={s.facts}
-            className={styles.facts}
-            start={0.3}
-            step={0.1}
-          />
-        </div>
-      </section>
+      <Intro label={s.intro.label} text={s.intro.text} facts={s.facts} />
 
       <section className={styles.team}>
         <SectionHead label={s.team.label} lines={s.team.lines} />
@@ -47,31 +51,45 @@ export default function AboutPage() {
             <article key={person.email} className={styles.person} data-reveal>
               <Media
                 image={person.photo}
-                sizes="(max-width: 900px) 60vw, 22vw"
+                sizes={PORTRAIT_SIZES}
                 className={styles.portrait}
                 reveal
               />
               <div className={styles.name}>
-                <h3 className="subheading r-fade" style={delay(0.15)}>
-                  {person.name}
-                </h3>
-                <p className={`caps ${styles.role} r-fade`} style={delay(0.2)}>
-                  {person.role}
-                </p>
+                <PersonTitle name={person.name} role={person.role} />
                 <a
                   href={`mailto:${person.email}`}
                   className={`${styles.email} r-fade`}
-                  style={delay(0.3)}
+                  style={delay(0.25)}
                 >
                   {person.email}
                 </a>
               </div>
               <div className={styles.bio}>
-                <Paragraphs texts={person.bio} />
+                <Paragraphs texts={person.bio} start={0.35} />
               </div>
             </article>
           ))}
         </div>
+      </section>
+
+      <section className={styles.staff}>
+        <SectionHead label={s.staff.label} lines={s.staff.lines} />
+        <ul className={styles.members}>
+          {s.staff.people.map((person) => (
+            <li key={person.name} className={styles.member} data-reveal>
+              <Media
+                image={person.photo}
+                sizes={PORTRAIT_SIZES}
+                className={styles.portrait}
+                reveal
+              />
+              <div className={styles.caption}>
+                <PersonTitle name={person.name} role={person.role} />
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={styles.principles}>

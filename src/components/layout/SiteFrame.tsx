@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { dictionary } from "@/content";
 import { getProjects, projectHref } from "@/content/projects";
+import { getServices, serviceHref } from "@/content/services";
 import Footer from "./Footer";
 import Header from "./Header";
 import SmoothScroll from "./SmoothScroll";
@@ -13,14 +14,14 @@ export default function SiteFrame({
   header?: "overlay" | "solid";
   children: ReactNode;
 }) {
-  const { nav, ui, servicesPage } = dictionary;
+  const { nav, ui } = dictionary;
   const projects = getProjects().map((p) => ({
     href: projectHref(p.slug),
     title: p.title,
     image: p.cover.src,
   }));
-  const services = servicesPage.items.map((s) => ({
-    href: `/services#${s.id}`,
+  const services = getServices().map((s) => ({
+    href: serviceHref(s.slug),
     title: s.title,
     image: s.image.src,
   }));

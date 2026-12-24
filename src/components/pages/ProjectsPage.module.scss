@@ -28,10 +28,6 @@
   margin-top: clamp(80px, 14vw, 260px);
 }
 
-.card {
-  display: block;
-}
-
 .archive {
   position: relative;
   padding: clamp(40px, 6svh, 80px) var(--pad) clamp(90px, 14svh, 170px);
@@ -55,47 +51,6 @@
   :global(.body-text) {
     max-width: 380px;
   }
-}
-
-.image {
-  aspect-ratio: 4 / 5;
-
-  img {
-    transition: transform 1.4s var(--ease) !important;
-  }
-}
-
-.card:hover .image img {
-  transform: scale(1.04);
-}
-
-.meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 18px;
-}
-
-.title {
-  margin-top: 10px;
-}
-
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 18px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid currentColor;
-
-  :global(.arrow) {
-    width: 18px;
-    transition: transform 0.5s var(--ease);
-  }
-}
-
-.card:hover .more :global(.arrow) {
-  transform: translateX(6px);
 }
 
 @media (max-width: 900px) {

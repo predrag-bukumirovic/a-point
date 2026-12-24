@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 /*
  * Pristanak na kolačiće (samo u pregledaču). Izbor se čuva u kolačiću `cookie_consent`:
- * "analytics" — prihvaćena je i analitika, "necessary" — samo neophodni kolačići.
+ * "analytics" - prihvaćena je i analitika, "necessary" - samo neophodni kolačići.
  * Posle šest meseci kolačić ističe i traka se ponovo prikazuje.
  */
 const COOKIE = "cookie_consent";

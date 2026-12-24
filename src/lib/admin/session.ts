@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 /*
- * Prijava u admin — za sada samo na frontendu (bez servera).
+ * Prijava u admin - za sada samo na frontendu (bez servera).
  * signIn prihvata samo demo pristup (DEMO_LOGIN) i pamti sesiju u ovom pregledaču.
  * Kad backend bude spreman, signIn/signOut postaju pozivi API-ja (npr. POST /api/admin/login),
  * a sesiju čuva server (httpOnly kolačić); komponente koje ih koriste ostaju iste.
@@ -31,7 +31,7 @@ const read = () => {
   }
 };
 
-/** Prijavljeni administrator; null — niko nije prijavljen; undefined — još se ne zna (na serveru). */
+/** Prijavljeni administrator; null - niko nije prijavljen; undefined - još se ne zna (na serveru). */
 export function useAdminSession(): AdminSession | null | undefined {
   const raw = useSyncExternalStore(subscribe, read, () => undefined);
   if (raw === undefined) return undefined;

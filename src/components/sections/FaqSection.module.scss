@@ -1,0 +1,37 @@
+.faq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  position: relative;
+  padding: clamp(56px, 8svh, 110px) var(--pad) clamp(72px, 10svh, 130px);
+
+  // Linija između sekcija samo u širini sadržaja.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--pad) auto;
+    height: 1px;
+    background: var(--line);
+  }
+}
+
+.media {
+  width: min(50%, 280px);
+  margin-top: clamp(32px, 5svh, 56px);
+}
+
+.frame {
+  aspect-ratio: 4 / 5;
+}
+
+@media (max-width: 900px) {
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  // Na uskom ekranu pitanja idu odmah ispod naslova.
+  .media {
+    display: none;
+  }
+}

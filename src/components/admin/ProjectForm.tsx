@@ -565,7 +565,7 @@ export default function ProjectForm({
                   <dd
                     className={`${styles.slug} ${invalid.includes("slug") ? styles.slugTaken : ""}`}
                   >
-                    /projects/{slug || "…"}
+                    /projects/{slug || "..."}
                   </dd>
                 </div>
               </dl>

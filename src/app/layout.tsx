@@ -4,6 +4,7 @@ import Analytics from "@/components/layout/Analytics";
 import CookieConsent from "@/components/layout/CookieConsent";
 import JsonLd from "@/components/layout/JsonLd";
 import { dictionary } from "@/content";
+import { siteLd } from "@/content/seo";
 import { BRAND, SITE_URL } from "@/content/site";
 import "lenis/dist/lenis.css";
 import "./globals.scss";
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{noScriptCss}</style>
         </noscript>
-        <JsonLd />
+        <JsonLd data={siteLd()} />
         {children}
         {/* U layout-u, a ne u SiteFrame-u: kartica ostaje otvorena (i ne animira se ponovo) pri prelasku na drugu stranu. */}
         <CookieConsent t={dictionary.cookies} />

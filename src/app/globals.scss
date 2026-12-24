@@ -24,10 +24,15 @@
   // tekst, natpisi i linkovi
   --fs-body: clamp(13px, 0.7764rem + 0.1541vw, 14px);
   --fs-lead: clamp(16px, 0.9482rem + 0.221vw, 18px); // uvodni pasus u verzalu
-  --track: 0.6px; // razmak slova u verzalu
   --fs-label: 12px; // mali naslov iznad sadržaja
-  --track-label: 1.2px;
   --space: clamp(80px, 9vw, 160px); // razmak između sekcija
+
+  // Težine pisma (Libre Franklin je varijabilan, pa rade i međuvrednosti).
+  // Za deblje/tanje pismo na celom sajtu menjaju se samo ove četiri vrednosti.
+  --fw-light: 400; // veliki naslovi
+  --fw-regular: 500; // tekst, linkovi, naslov na baneru
+  --fw-medium: 600; // uvodni pasus
+  --fw-semibold: 700; // mali naslov (.label)
 
   --sans:
     var(--font-sans), "Franklin Gothic", "Helvetica Neue", Arial, sans-serif;
@@ -54,6 +59,7 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -65,7 +71,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 400;
+  font-weight: var(--fw-regular);
 }
 
 a {
@@ -113,13 +119,13 @@ ol {
    iste male veličine (14px), natpisi i linkovi u verzalu. */
 
 .heading {
-  font-weight: 300;
+  font-weight: var(--fw-light);
   font-size: var(--h-section);
   line-height: 1.16;
   @include type.caps;
 }
 
-// Podnaslov: ime projekta, osobe, grada, koraka…
+// Podnaslov: ime projekta, osobe, grada, koraka...
 .subheading {
   @include type.subheading;
 }
@@ -140,7 +146,7 @@ ol {
 
 .lead {
   font-size: var(--fs-lead);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   line-height: 1.4;
   @include type.caps;
 }
@@ -153,33 +159,7 @@ ol {
   gap: 14px;
   padding: 10px 0;
   @include type.caps-text;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 2px;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.3;
-    transform-origin: left;
-    transition: opacity 0.4s var(--ease);
-  }
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 2px;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.7s var(--ease);
-  }
-
-  &:hover::before {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
+  @include type.sweep-line(auto 0 2px);
 
   svg {
     flex: none;

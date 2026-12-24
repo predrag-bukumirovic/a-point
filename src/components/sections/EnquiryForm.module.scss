@@ -1,6 +1,6 @@
 @use "../../styles/type";
 
-// Boja grešaka — jedini tekst na sajtu koji nije crn ili beo, da se validacija vidi.
+// Boja grešaka - jedini tekst na sajtu koji nije crn ili beo, da se validacija vidi.
 $error: #b3261e;
 
 @keyframes appear {
@@ -167,10 +167,9 @@ $error: #b3261e;
 
 .successTitle {
   margin-bottom: 10px;
-  font-weight: 300;
+  font-weight: var(--fw-light);
   font-size: var(--h-section);
   line-height: 1.16;
-  letter-spacing: var(--track);
   color: var(--ink);
 }
 

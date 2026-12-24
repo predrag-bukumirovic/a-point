@@ -1,5 +1,5 @@
 /*
- * Novi projekti iz admina — za sada se čuvaju samo u ovom pregledaču (IndexedDB, zajedno sa slikama).
+ * Novi projekti iz admina - za sada se čuvaju samo u ovom pregledaču (IndexedDB, zajedno sa slikama).
  * Kad backend bude spreman, ove funkcije postaju pozivi API-ja (lista, čitanje, snimanje, brisanje),
  * a slike se šalju na server; komponente koje ih koriste ostaju iste.
  */

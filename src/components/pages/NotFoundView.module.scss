@@ -13,7 +13,7 @@
 }
 
 .code {
-  font-weight: 300;
+  font-weight: var(--fw-light);
   font-size: clamp(90px, 16vw, 280px);
   line-height: 0.85;
 }

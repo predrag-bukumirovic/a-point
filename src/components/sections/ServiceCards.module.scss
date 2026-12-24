@@ -1,0 +1,78 @@
+@use "../../styles/type";
+@use "../../styles/overlay";
+
+// Broj kolona je broj usluga (--cols); na užem ekranu dve, pa jedna.
+.list {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: clamp(28px, 2.4vw, 40px) clamp(12px, 1.4vw, 24px);
+}
+
+.link {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.image {
+  aspect-ratio: 3 / 4;
+  margin-bottom: 6px;
+
+  img {
+    transition: transform 1.4s var(--ease);
+  }
+}
+
+.link:hover .image img {
+  transform: scale(1.04);
+}
+
+// Opis usluge, preko slike pri prelazu mišem.
+.hover {
+  @include overlay.base;
+}
+
+.link:hover .hover {
+  @include overlay.shown;
+}
+
+// Isti opis ispod naslova, samo na ekranu na dodir.
+.text {
+  display: none;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+}
+
+@media (hover: none) {
+  .hover {
+    display: none;
+  }
+
+  .text {
+    display: block;
+  }
+}
+
+.title {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(16px, 0.8rem + 0.4vw, 20px);
+  line-height: 1.18;
+  @include type.caps;
+}
+
+@media (max-width: 1000px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .image {
+    aspect-ratio: 4 / 3;
+  }
+}

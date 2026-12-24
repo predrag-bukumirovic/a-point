@@ -25,9 +25,38 @@ export { default as servicesDetailing } from "@/assets/images/projects/khalid-vi
 export { default as servicesDevelopments } from "@/assets/images/projects/central-park-plaza/01.jpg";
 export { default as contactImage } from "@/assets/images/projects/port-rashid/03.jpg";
 
-// Direktori i arhiva radova (sa starog sajta a-pnt.com).
+// Strane pojedinačnih usluga: naslovna slika i slika uz obim usluge.
+export { default as architectureHero } from "@/assets/images/projects/ajman-villa/01.jpg";
+export { default as architectureScope } from "@/assets/images/projects/private-villa/04.jpg";
+export { default as interiorHero } from "@/assets/images/projects/al-gurum-villa/01.jpg";
+export { default as interiorScope } from "@/assets/images/projects/mak-villa/03.jpg";
+export { default as visualisationHero } from "@/assets/images/projects/private-villa/05.jpg";
+export { default as visualisationScope } from "@/assets/images/projects/mak-villa/07.jpg";
+export { default as developmentsHero } from "@/assets/images/projects/central-park-plaza/02.jpg";
+export { default as developmentsScope } from "@/assets/images/projects/port-rashid/05.jpg";
+
+// Direktori (sa starog sajta a-pnt.com).
 export { default as michael } from "@/assets/images/team/michael-pokroy.jpg";
 export { default as dimitrije } from "@/assets/images/team/dimitrije-dukic.jpg";
+
+// Tim (strana About, ispod direktora), redom kao u spisku zaposlenih.
+export { default as milanaPavlica } from "@/assets/images/team/milana-pavlica.jpg";
+export { default as aleksandraPetrovic } from "@/assets/images/team/aleksandra-petrovic.jpg";
+export { default as zoranaRadovanovic } from "@/assets/images/team/zorana-radovanovic.jpg";
+export { default as inesGrbic } from "@/assets/images/team/ines-grbic.jpg";
+export { default as nenadLuzanin } from "@/assets/images/team/nenad-luzanin.jpg";
+export { default as anitaObrenovic } from "@/assets/images/team/anita-obrenovic.jpg";
+export { default as marijaDzolic } from "@/assets/images/team/marija-dzolic.jpg";
+export { default as milicaJokic } from "@/assets/images/team/milica-jokic.jpg";
+export { default as saraDrndarevic } from "@/assets/images/team/sara-drndarevic.jpg";
+export { default as teodoraDabic } from "@/assets/images/team/teodora-dabic.jpg";
+export { default as aleksandarMladenovic } from "@/assets/images/team/aleksandar-mladenovic.jpg";
+export { default as milaVelikov } from "@/assets/images/team/mila-velikov.jpg";
+export { default as ivanaJankovic } from "@/assets/images/team/ivana-jankovic.jpg";
+export { default as gordanaSavkovic } from "@/assets/images/team/gordana-savkovic.jpg";
+export { default as aleksandarJovancic } from "@/assets/images/team/aleksandar-jovancic.jpg";
+
+// Arhiva radova (sa starog sajta a-pnt.com).
 export { default as archive01 } from "@/assets/images/archive/01.jpg";
 export { default as archive02 } from "@/assets/images/archive/02.jpg";
 export { default as archive03 } from "@/assets/images/archive/03.jpg";

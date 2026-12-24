@@ -106,7 +106,7 @@ export default function EnquiryForm({
     setErrors((prev) => ({ ...prev, [name]: checkField(name, value) }));
   };
 
-  // Polje se proverava kad ga korisnik napusti — prazno tek posle prvog slanja.
+  // Polje se proverava kad ga korisnik napusti - prazno tek posle prvog slanja.
   const onBlur = ({ target }: { target: EventTarget }) => {
     const control = target as Control;
     if (control.value.trim() || attempted) check(control);

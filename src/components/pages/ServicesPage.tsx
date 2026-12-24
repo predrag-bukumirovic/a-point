@@ -1,19 +1,15 @@
 import { dictionary } from "@/content";
+import { getServices, serviceHref } from "@/content/services";
 import SiteFrame from "@/components/layout/SiteFrame";
 import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
-import {
-  Heading,
-  InfoList,
-  Media,
-  SectionHead,
-  cx,
-  delay,
-} from "@/components/ui";
+import Process from "@/components/sections/Process";
+import ServiceFeature from "@/components/sections/ServiceFeature";
+import { TextLink } from "@/components/ui";
 import styles from "./ServicesPage.module.scss";
 
 export default function ServicesPage() {
-  const { servicesPage: s } = dictionary;
+  const { servicesPage: s, ui } = dictionary;
 
   return (
     <SiteFrame>
@@ -25,51 +21,27 @@ export default function ServicesPage() {
       />
 
       <div className={styles.list}>
-        {s.items.map((item, i) => (
-          <article
-            key={item.id}
-            id={item.id}
-            className={cx(styles.service, i % 2 === 1 && styles.reverse)}
+        {getServices().map((service, i) => (
+          <ServiceFeature
+            key={service.slug}
+            id={service.slug}
+            lines={[service.title]}
+            text={service.text}
+            image={service.image}
+            includesLabel={s.includesLabel}
+            includes={service.includes}
+            reverse={i % 2 === 1}
           >
-            <div className={styles.media} data-reveal>
-              <Media
-                image={item.image}
-                sizes="(max-width: 900px) 100vw, 64vw"
-                className={styles.frame}
-                reveal
-              />
-            </div>
-            <div className={styles.body} data-reveal>
-              <Heading lines={[item.title]} />
-              <p className="body-text r-fade" style={delay(0.25)}>
-                {item.text}
-              </p>
-              <p
-                className={`label ${styles.includesLabel} r-fade`}
-                style={delay(0.35)}
-              >
-                {s.includesLabel}
-              </p>
-              <ul className={`${styles.includes} r-fade`} style={delay(0.4)}>
-                {item.includes.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
+            <TextLink href={serviceHref(service.slug)} label={ui.viewService} />
+          </ServiceFeature>
         ))}
       </div>
 
-      <section className={styles.process}>
-        <SectionHead label={s.process.label} lines={s.process.lines} />
-        <InfoList
-          items={s.process.steps}
-          className={styles.steps}
-          start={0.1}
-          step={0.08}
-          ordered
-        />
-      </section>
+      <Process
+        label={s.process.label}
+        lines={s.process.lines}
+        steps={s.process.steps}
+      />
 
       <CtaBand />
     </SiteFrame>

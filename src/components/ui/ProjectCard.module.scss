@@ -1,0 +1,44 @@
+.card {
+  display: block;
+}
+
+.image {
+  aspect-ratio: var(--card-ratio, 4 / 5);
+
+  img {
+    transition: transform 1.4s var(--ease) !important;
+  }
+}
+
+.card:hover .image img {
+  transform: scale(1.04);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.title {
+  margin-top: 10px;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid currentColor;
+
+  :global(.arrow) {
+    width: 18px;
+    transition: transform 0.5s var(--ease);
+  }
+}
+
+.card:hover .more :global(.arrow) {
+  transform: translateX(6px);
+}

@@ -77,10 +77,10 @@ import ag06 from "@/assets/images/projects/al-gurum-villa/06.jpg";
 
 /*
  * Projekti sa Instagrama (@apoint_ida) i sa starog sajta (a-pnt.com: MAK Villa,
- * Private Villa, Al Gurum Villa — sa godinama). Nazivi, lokacije i godine su njihovi;
+ * Private Villa, Al Gurum Villa - sa godinama). Nazivi, lokacije i godine su njihovi;
  * Central Park Plaza ima i podatke o saradnicima (Client: DHRE, Architecture: DEWAN).
  * Prva slika galerije je ujedno i naslovna slika projekta.
- * `featured` — projekat se prikazuje i u izboru na početnoj strani.
+ * `featured` - projekat se prikazuje i u izboru na početnoj strani.
  */
 
 type Photo = { src: StaticImageData; alt: string; portrait?: boolean };
@@ -95,6 +95,8 @@ type ProjectData = {
   body: string[];
   caption: string;
   year?: string;
+  /** Datum poslednje značajne izmene projekta (GGGG-MM-DD), za sitemap. */
+  updated: string;
   featured?: boolean;
   credits?: { client: string; architect: string };
   film?: { src: string; poster: string };
@@ -106,6 +108,7 @@ type ProjectData = {
 const projects: ProjectData[] = [
   {
     slug: "ajman-villa",
+    updated: "2026-10-30",
     featured: true,
     title: "Ajman Villa",
     category: "Private villa",
@@ -115,9 +118,9 @@ const projects: ProjectData[] = [
       "A private villa in warm stone, pale oak and soft daylight, where the living spaces open fully to the garden and pool.",
     body: [
       "The villa is organised around its garden. Full-height glazing dissolves the boundary between inside and out, so the living room, the pool and the planting read as one continuous space.",
-      "Inside, a restrained palette of veined stone, oak panelling and bronze details carries through every room — from the sculptural living areas to the kitchen island, the master suite and the stone-clad bathrooms, each lit with quiet, layered light.",
+      "Inside, a restrained palette of veined stone, oak panelling and bronze details carries through every room - from the sculptural living areas to the kitchen island, the master suite and the stone-clad bathrooms, each lit with quiet, layered light.",
     ],
-    caption: "Master bedroom — oak panelling and quiet, layered light.",
+    caption: "Master bedroom - oak panelling and quiet, layered light.",
     cover: ajCover,
     detail: ajDetail,
     gallery: [
@@ -144,16 +147,17 @@ const projects: ProjectData[] = [
   },
   {
     slug: "khalid-villa",
+    updated: "2026-10-30",
     featured: true,
     title: "Khalid Villa",
     category: "Private villa",
     location: "Dubai, UAE",
     scope: "Interior architecture · Visualisation",
     summary:
-      "A contemporary villa in Dubai defined by fluted dark timber, pale stone and gallery lighting — a calm backdrop for art, family life and gathering.",
+      "A contemporary villa in Dubai defined by fluted dark timber, pale stone and gallery lighting - a calm backdrop for art, family life and gathering.",
     body: [
       "Generous open-plan living is structured by tall fluted timber walls that frame the art, conceal storage and give each zone its own presence. Track lighting and recessed coves keep the ceilings clean and let the mood change from day to night.",
-      "The private wing continues the same language in softer tones — bedroom suites with full-height glazing and stone bathrooms with a living green wall — while a private car gallery with mirrored columns turns a collection into an exhibition.",
+      "The private wing continues the same language in softer tones - bedroom suites with full-height glazing and stone bathrooms with a living green wall - while a private car gallery with mirrored columns turns a collection into an exhibition.",
     ],
     caption:
       "Bedroom suite with full-height glazing and an open dressing wall.",
@@ -192,6 +196,7 @@ const projects: ProjectData[] = [
   },
   {
     slug: "central-park-plaza",
+    updated: "2026-10-30",
     featured: true,
     title: "Central Park Plaza",
     category: "Residential development",
@@ -201,7 +206,7 @@ const projects: ProjectData[] = [
       "Interior design consultancy for Central Park Plaza, a residential development by DHRE with architecture by DEWAN.",
     body: [
       "As interior design consultant on the project, A Point worked on the interiors of the development, including lobbies that bring greenery, daylight and sculptural forms indoors.",
-      "Set beside a landscaped park, the towers look over generous gardens towards the Dubai skyline — a setting the interiors continue with natural materials and soft, organic shapes.",
+      "Set beside a landscaped park, the towers look over generous gardens towards the Dubai skyline - a setting the interiors continue with natural materials and soft, organic shapes.",
     ],
     caption: "Arrival lobby with a floating stair.",
     credits: { client: "DHRE", architect: "DEWAN" },
@@ -224,6 +229,7 @@ const projects: ProjectData[] = [
   },
   {
     slug: "mak-villa",
+    updated: "2026-10-30",
     title: "MAK Villa",
     category: "Private villa",
     location: "Dubai, UAE",
@@ -261,6 +267,7 @@ const projects: ProjectData[] = [
   },
   {
     slug: "port-rashid",
+    updated: "2026-10-30",
     title: "Port Rashid",
     category: "Waterfront residence",
     location: "Port Rashid, Dubai",
@@ -290,14 +297,15 @@ const projects: ProjectData[] = [
   },
   {
     slug: "private-villa",
+    updated: "2026-10-30",
     title: "Private Villa",
     category: "Private villa",
     location: "Dubai, UAE",
     scope: "Interior architecture · Visualisation",
     summary:
-      "A private villa in Dubai where dramatic marble, warm timber and concealed light create a sequence of calm, hotel-like spaces — from the lounge to a private spa.",
+      "A private villa in Dubai where dramatic marble, warm timber and concealed light create a sequence of calm, hotel-like spaces - from the lounge to a private spa.",
     body: [
-      "The villa unfolds around a bright double-height atrium and a sculptural marble staircase. Living spaces pair soft, low furniture with bold stone — black-veined marble at the kitchen island and book-matched slabs in the bathrooms.",
+      "The villa unfolds around a bright double-height atrium and a sculptural marble staircase. Living spaces pair soft, low furniture with bold stone - black-veined marble at the kitchen island and book-matched slabs in the bathrooms.",
       "Below, a private spa with an indoor pool and a treatment room continues the same palette of warm timber and concealed light.",
     ],
     caption: "Marble staircase rising beside the atrium.",
@@ -327,13 +335,14 @@ const projects: ProjectData[] = [
   },
   {
     slug: "wsa-office",
+    updated: "2026-10-30",
     featured: true,
     title: "WSA Office",
     category: "Workplace",
     location: "Dubai, UAE",
     scope: "Interior design · Visualisation",
     summary:
-      "A workplace with the poise of a hotel lobby — sculpted seating, curved lines of light, glass and a statement wall of rose marble.",
+      "A workplace with the poise of a hotel lobby - sculpted seating, curved lines of light, glass and a statement wall of rose marble.",
     body: [
       "The office opens with a reception that feels closer to hospitality than to a corporate floor: a sculptural round desk, soft seating and curved lines of light drawn across the ceiling.",
       "Glass meeting rooms keep the plan open and bright, while rose marble, fluted bronze and pale timber give the space warmth and a clear identity.",
@@ -355,12 +364,13 @@ const projects: ProjectData[] = [
   },
   {
     slug: "al-gurum-villa",
+    updated: "2026-10-30",
     title: "Al Gurum Villa",
     category: "Private villa",
     location: "Abu Dhabi, UAE",
     scope: "Interior architecture · Visualisation",
     summary:
-      "A villa in Abu Dhabi shaped by soft curves — sweeping timber columns, flowing ceilings and generous, light-filled rooms for family and guests.",
+      "A villa in Abu Dhabi shaped by soft curves - sweeping timber columns, flowing ceilings and generous, light-filled rooms for family and guests.",
     body: [
       "Curved walls and ceilings guide movement through the villa's reception spaces, where rounded timber columns frame a lounge with a linear fireplace and full-height glazing.",
       "A formal dining room for large gatherings sits beneath a cascading chandelier, while the private rooms are finished in pale stone, warm timber and soft textiles.",
@@ -394,6 +404,8 @@ export type Project = {
   body: string[];
   caption: string;
   year?: string;
+  /** Datum poslednje značajne izmene projekta (GGGG-MM-DD), za sitemap. */
+  updated: string;
   featured?: boolean;
   credits?: { client: string; architect: string };
   film?: { src: string; poster: string };

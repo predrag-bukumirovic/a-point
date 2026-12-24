@@ -20,7 +20,7 @@
 
 // Veliki naslov; redovi se podižu jedan za drugim, počev od $start.
 @mixin title($start) {
-  font-weight: 400;
+  font-weight: var(--fw-regular);
   font-size: var(--h-hero);
   line-height: 1;
 

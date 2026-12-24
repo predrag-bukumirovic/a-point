@@ -1,5 +1,5 @@
 /*
- * Pravila kontakt forme — ista se koriste u pregledaču (EnquiryForm) i na serveru (enquiry.ts).
+ * Pravila kontakt forme - ista se koriste u pregledaču (EnquiryForm) i na serveru (enquiry.ts).
  */
 export const ENQUIRY_FIELDS = [
   "name",

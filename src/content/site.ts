@@ -31,13 +31,21 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.a-pnt.com"
 ).replace(/\/$/, "");
 
+/** Puna adresa strane ili fajla na sajtu. */
+export const absoluteUrl = (path: string) =>
+  SITE_URL + (path === "/" ? "" : path);
+
+/**
+ * Strane za sitemap. `updated` je datum poslednje značajne izmene sadržaja
+ * strane (GGGG-MM-DD) - promeni ga kad se promene tekst ili slike na strani.
+ */
 export const PAGES = [
-  "/",
-  "/about",
-  "/projects",
-  "/services",
-  "/contact",
-  "/privacy",
+  { path: "/", updated: "2026-12-03" },
+  { path: "/about", updated: "2026-12-03" },
+  { path: "/projects", updated: "2026-11-03" },
+  { path: "/services", updated: "2026-12-23" },
+  { path: "/contact", updated: "2026-10-30" },
+  { path: "/privacy", updated: "2026-10-30" },
 ];
 
 export type Img = { src: StaticImageData; alt: string };

@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { EXTERNAL } from "./external";
 import { Plus } from "./icons";
 
-/** Link sa plusom. Interne putanje (/…) idu kroz next/link, ostalo kao običan <a>. */
+/** Link sa plusom. Interne putanje (/...) idu kroz next/link, ostalo kao običan <a>. */
 export default function TextLink({
   href,
   label,

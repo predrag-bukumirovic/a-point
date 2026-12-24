@@ -49,7 +49,6 @@
     position: relative;
     font-size: inherit;
     font-weight: inherit;
-    letter-spacing: inherit;
     text-transform: inherit;
     text-decoration: underline 1px transparent;
     text-underline-offset: 0.3em;
@@ -70,8 +69,7 @@
 }
 
 .email {
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  font-weight: var(--fw-regular);
   text-transform: none;
 }
 
@@ -95,7 +93,6 @@
   .nav {
     gap: 16px;
     font-size: 12px;
-    letter-spacing: var(--track);
     white-space: nowrap;
   }
 }

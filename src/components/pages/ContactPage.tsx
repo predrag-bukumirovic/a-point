@@ -1,10 +1,9 @@
 import { dictionary } from "@/content";
 import SiteFrame from "@/components/layout/SiteFrame";
 import EnquiryForm from "@/components/sections/EnquiryForm";
-import FaqList from "@/components/sections/FaqList";
+import FaqSection from "@/components/sections/FaqSection";
 import {
   ContactMethods,
-  Media,
   SectionHead,
   Studios,
   delay,
@@ -13,15 +12,6 @@ import styles from "./ContactPage.module.scss";
 
 export default function ContactPage() {
   const { contact, contactPage: c, aboutPage } = dictionary;
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: c.faq.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  };
 
   return (
     <SiteFrame header="solid">
@@ -100,27 +90,12 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <section className={styles.faq}>
-        <div>
-          <SectionHead label={c.faq.label} lines={c.faq.lines} />
-          <div className={styles.faqMedia} data-reveal>
-            <Media
-              image={c.image}
-              sizes="(max-width: 900px) 100vw, 30vw"
-              className={styles.frame}
-              style={delay(0.2)}
-              reveal
-            />
-          </div>
-        </div>
-        <FaqList items={c.faq.items} />
-      </section>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqLd).replace(/</g, "\\u003c"),
-        }}
+      <FaqSection
+        label={c.faq.label}
+        lines={c.faq.lines}
+        items={c.faq.items}
+        image={c.image}
+        className={styles.faq}
       />
     </SiteFrame>
   );

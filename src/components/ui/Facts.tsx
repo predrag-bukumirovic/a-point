@@ -1,6 +1,22 @@
 import { delay } from "./delay";
+import styles from "./Facts.module.scss";
 
-/** Podaci u parovima „oznaka — vrednost“ (godina, lokacija, obim…). */
+const SEPARATOR = " · ";
+
+/** Vrednost; ako ima više stavki odvojenih tačkom, svaka je zasebna. */
+function Value({ value }: { value: string }) {
+  const parts = value.split(SEPARATOR);
+  if (parts.length < 2) return value;
+  return (
+    <span className={styles.parts}>
+      {parts.map((part) => (
+        <span key={part}>{part}</span>
+      ))}
+    </span>
+  );
+}
+
+/** Podaci u parovima „oznaka - vrednost“ (godina, lokacija, obim...). */
 export default function Facts({
   items,
   className,
@@ -23,7 +39,9 @@ export default function Facts({
           style={delay(start + i * step)}
         >
           <dt className="label">{item.label}</dt>
-          <dd>{item.value}</dd>
+          <dd>
+            <Value value={item.value} />
+          </dd>
         </div>
       ))}
     </dl>

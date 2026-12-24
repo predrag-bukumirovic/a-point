@@ -13,7 +13,7 @@ export default function Page() {
     image: p.cover.src,
   }));
 
-  // Suspense: spisak čita poruku iz adrese (?saved=…), što je poznato tek u pregledaču.
+  // Suspense: spisak čita poruku iz adrese (?saved=...), što je poznato tek u pregledaču.
   return (
     <Suspense>
       <AdminProjects published={published} />

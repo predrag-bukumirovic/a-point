@@ -7,6 +7,7 @@ export { default as Heading } from "./Heading";
 export { default as InfoList } from "./InfoList";
 export { default as Media } from "./Media";
 export { default as Paragraphs } from "./Paragraphs";
+export { default as ProjectCard } from "./ProjectCard";
 export { default as SectionHead } from "./SectionHead";
 export { default as SliderArrows } from "./SliderArrows";
 export { default as Studios } from "./Studios";

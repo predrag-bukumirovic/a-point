@@ -1,9 +1,8 @@
 // Tipografija koja se ponavlja. U komponentama se koristi klasa iz
 // globals.scss (.subheading, .label, .caps); mixin samo gde klasa ne može da se doda.
 
-// Verzal sa razmakom slova (natpisi, linkovi, naslovi).
+// Verzal (natpisi, linkovi, naslovi).
 @mixin caps {
-  letter-spacing: var(--track);
   text-transform: uppercase;
 }
 
@@ -13,12 +12,11 @@
   @include caps;
 }
 
-// Mali naslov (MENU, STUDIOS, YEAR…): manji, deblji i razmaknutiji od linkova
+// Mali naslov (MENU, STUDIOS, YEAR...): manji i deblji od linkova
 // i teksta ispod njega, da se razlikuju bez sive boje.
 @mixin label {
   font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: var(--track-label);
+  font-weight: var(--fw-semibold);
   text-transform: uppercase;
 }
 
@@ -26,4 +24,33 @@
 @mixin caps-text {
   font-size: var(--fs-body);
   @include caps;
+}
+
+// Tanka linija (::after) i puna preko nje (::before), koja se pri prelazu
+// mišem razvuče sleva. $inset postavlja liniju; element mora biti position: relative.
+@mixin sweep-line($inset: auto 0 0) {
+  &::after,
+  &::before {
+    content: "";
+    position: absolute;
+    inset: $inset;
+    height: 1px;
+    background: currentColor;
+    pointer-events: none;
+  }
+
+  &::after {
+    opacity: 0.3;
+  }
+
+  &::before {
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.7s var(--ease);
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }

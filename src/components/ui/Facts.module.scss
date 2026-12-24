@@ -1,0 +1,19 @@
+// Vrednost sa više stavki („Residential · Hospitality · Commercial“).
+// Tačka stoji ispred svake stavke, a red je pomeren ulevo za njenu širinu
+// i tu odsečen, pa se tačka na početku svakog reda ne vidi: kad se red
+// prelomi, tačka ne visi ni na kraju jednog ni na početku drugog reda.
+.parts {
+  --sep: 0.8em;
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: calc(-1 * var(--sep));
+  clip-path: inset(-0.5em -0.5em -0.5em var(--sep));
+
+  span::before {
+    content: "·";
+    content: "·" / ""; // čitač ekrana preskače tačku
+    display: inline-block;
+    width: var(--sep);
+    text-align: center;
+  }
+}
